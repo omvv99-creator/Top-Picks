@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Top Picks</title>
+<meta name="claude:search" content="Top Picks es una app informativa de deportes en español para NFL, NBA y Liga MX. Muestra partidos del día, momios y probabilidades, posiciones, noticias con su fuente y reportes de análisis por juego, gallos de gematría, bonos de contrato, el laboratorio completo y picks de jugadores con los momios comparados entre plataformas. Se navega con una barra inferior de pestañas, pensada para celular. Parecida a una app de marcadores con análisis propio.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Top Picks">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#101B2D">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{ /* layout: app de una pantalla; encabezado fijo, contenido con scroll, pestañas abajo */
+  --bg:#F1F3F7; --surface:#FFFFFF; --ink:#101B2D; --muted:#5A6678; --line:#DBE0E8;
+  --accent:#D9480F; --good:#1B7F4B; --warn:#A8690B; --bad:#B42318; --track:#E6EAF0;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0B1220; --surface:#131C2E; --ink:#E8EDF5; --muted:#93A0B4; --line:#243149;
+  --accent:#FF7A3D; --good:#4CC38A; --warn:#E5B454; --bad:#F97066; --track:#1D2940;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0B1220; --surface:#131C2E; --ink:#E8EDF5; --muted:#93A0B4; --line:#243149;
+  --accent:#FF7A3D; --good:#4CC38A; --warn:#E5B454; --bad:#F97066; --track:#1D2940;}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+header{padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.brand b{color:var(--accent)}
+.stamp{font-size:12px;color:var(--muted);text-align:right}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 24px}
+nav{display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:11px 2px 10px;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;color:var(--muted);text-decoration:none;border-top:3px solid transparent;margin-top:-1px}
+nav a[aria-current="page"]{color:var(--ink);border-top-color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.view{display:none;flex-direction:column;gap:18px}
+.view.on{display:flex}
+h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.05;margin:0;text-wrap:balance;text-transform:uppercase;letter-spacing:.01em}
+h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+h3{font-size:16px;font-weight:600;margin:0}
+p{margin:0}
+.sub{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.tag{display:inline-block;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:4px;background:var(--track);color:var(--muted)}
+.tag.hot{background:var(--accent);color:#fff}
+.num{font-variant-numeric:tabular-nums}
+/* partido */
+.game{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.game:last-child{border-bottom:0;padding-bottom:0}.game:first-child{padding-top:0}
+.teams{display:flex;flex-direction:column;gap:2px;min-width:0}
+.team{display:flex;align-items:baseline;gap:8px}
+.abbr{font-family:var(--display);font-weight:700;font-size:19px;width:44px;letter-spacing:.02em}
+.nick{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team.win .abbr,.team.win .sc{color:var(--ink)} .team.lose .abbr,.team.lose .sc{color:var(--muted);font-weight:500}
+.side{text-align:right;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.sc{font-family:var(--display);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.prob{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:6px;border-radius:3px;background:var(--track);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--ink)} .bar i+i{background:var(--track)}
+/* destacado */
+.feat{border-left:4px solid var(--accent)}
+.feat .match{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;text-transform:uppercase;margin:6px 0 4px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kv div{background:var(--bg);border-radius:8px;padding:8px;min-width:0}
+.kv span{display:block;font-size:12px;color:var(--muted)}
+.kv strong{white-space:nowrap;font-family:var(--display);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+/* listas */
+ul.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ul.plain li{padding-left:14px;position:relative;font-size:15px}
+ul.plain li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.news a{display:block;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.news a:last-child{border-bottom:0;padding-bottom:0}.news a:first-child{padding-top:0}
+.news strong{display:block;font-weight:600;font-size:15px}
+.news span{font-size:13px;color:var(--muted)}
+.news em{font-style:normal;color:var(--accent);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 4px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.cut td{border-bottom:2px solid var(--accent)}
+td .abbr{display:inline-block;width:42px;font-size:16px}
+.meter{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.meter:last-child{border-bottom:0;padding-bottom:0}.meter:first-child{padding-top:0}
+.meter b{font-weight:500;font-size:15px}
+.meter .v{font-family:var(--display);font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.meter .bar{grid-column:1/-1}
+.meter.good .bar i:first-child{background:var(--good)} .meter.bad .bar i:first-child{background:var(--bad)} .meter.warn .bar i:first-child{background:var(--warn)}
+a.go{display:block;color:var(--ink);text-decoration:none}
+.pick{display:flex;flex-direction:column;gap:10px}
+.pick .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pick h3{font-family:var(--display);font-size:22px;font-weight:700;line-height:1.1;text-transform:uppercase}
+.agree{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;white-space:nowrap;border:1.5px solid currentColor}
+.agree.hi{color:var(--good)} .agree.mid{color:var(--warn)} .agree.lo{color:var(--bad)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chips button{flex:none;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.03em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips.sm button{font-size:14px;padding:4px 10px}
+.prow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0;padding-bottom:0}.prow:first-child{padding-top:0}
+.prow strong{font-size:16px}.prow .sub{display:block}
+.pp{font-family:var(--display);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;padding:2px 9px;border-radius:6px;background:var(--track);color:var(--muted)}
+.pp.good{background:var(--good);color:#fff}.pp.warn{background:var(--warn);color:#fff}
+details.rep{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+details.rep summary{padding:13px 14px;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+details.rep summary::-webkit-details-marker{display:none}
+details.rep summary::after{content:"+";font-family:var(--display);font-size:22px;color:var(--accent);line-height:1}
+details.rep[open] summary::after{content:"−"}
+details.rep .in{padding:0 14px 14px;display:flex;flex-direction:column;gap:14px}
+details.rep h4{margin:0 0 6px;font-family:var(--display);font-size:16px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 a{display:block;text-decoration:none;color:var(--ink)}
+.grid2 strong{font-family:var(--display);font-size:22px;text-transform:uppercase;display:block}
+main.full{padding:0;overflow:hidden}
+button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.btn{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase;padding:11px 16px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.step{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.wrapchips{flex-wrap:wrap;overflow:visible}
+.modal{position:fixed;inset:0;background:rgba(8,12,20,.55);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.modal[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:88%;overflow-y:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sheet h2{color:var(--ink);font-size:28px;font-weight:700;margin:0;line-height:1}
+.x{font-size:26px;line-height:1;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:50%;width:38px;height:38px;cursor:pointer;flex:none}
+.adj{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px;align-items:baseline}
+.adj b{font-family:var(--display);font-size:17px;font-variant-numeric:tabular-nums;text-align:right}
+.adj b.up{color:var(--good)}.adj b.dn{color:var(--bad)}
+.tk{border-left:4px solid var(--accent)}
+.tk .pay{font-family:var(--display);font-weight:700;font-size:30px;line-height:1}
+#v-labfull{height:100%;gap:0}
+#v-labfull iframe{flex:1;width:100%;border:0;background:#fff}
+.note{font-size:13px;color:var(--muted)}
+.lens{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
+.lens .w{font-family:var(--display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);white-space:nowrap}
+.scn{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.scn:last-child{border-bottom:0;padding-bottom:0}.scn:first-child{padding-top:0}
+.scn .n{font-family:var(--display);font-weight:700;font-size:24px;color:var(--accent);line-height:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">Top <b>Picks</b></div>
+    <div class="stamp" id="stamp">Datos: jue 17 dic 2026, 4:00 PM</div>
+  </header>
+
+  <main id="main">
+    <!-- HOY -->
+    <section class="view on" id="v-hoy">
+      <div>
+        <h1 id="hoy-title">Jueves 17 de diciembre</h1>
+        <p class="sub">Un juego de NFL y tres de NBA esta noche. Horarios en tu hora local.</p>
+      </div>
+      <div class="card feat">
+        <span class="tag hot">Thursday Night Football</span>
+        <div class="match">49ers en Chargers</div>
+        <p class="sub"><span id="tnf-time">6:15 PM</span> · SoFi Stadium · Prime Video</p>
+        <div class="kv">
+          <div><span>Línea</span><strong>SF −10.5</strong></div>
+          <div><span>Total</span><strong>50.5</strong></div>
+          <div><span>Prob. 49ers</span><strong>83%</strong></div>
+        </div>
+        <p class="note" style="margin-top:10px">San Francisco llega 12-1; Chargers, 2-11 y ya eliminados. La línea abrió en −12.5 y bajó a −10.5. El reporte completo está en la pestaña Reportes.</p>
+      </div>
+      <a class="card go" href="#picks"><span class="tag hot">Top Picks de hoy</span><h3 style="margin-top:8px">McCaffrey 88%, Kittle 74% y los demás del juego de hoy</h3><p class="sub">Probabilidad del modelo del laboratorio, momios comparados entre plataformas y gallos.</p></a>
+      <div>
+        <h2>NBA esta noche</h2>
+        <div class="card" id="nba-hoy"></div>
+      </div>
+      <div>
+        <h2>Liga MX</h2>
+        <div class="card">
+          <h3>Faltan <span id="mx-days" class="num">22</span> días para el Clausura 2027</h3>
+          <p class="sub" style="margin-top:4px">Arranca el viernes 8 de enero. Cruz Azul defiende el título que ganó en penales a Chivas.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Lo último</h2>
+        <div class="card news" id="news-hoy"></div>
+      </div>
+    </section>
+
+
+    <!-- PICKS -->
+    <section class="view" id="v-picks">
+      <div>
+        <h1>Picks</h1>
+        <p class="sub">Elige un juego y un tipo de pick. Toca el nombre de un jugador para abrir su ficha.</p>
+      </div>
+      <div>
+        <p class="step">1 · Juego</p>
+        <div class="chips sm wrapchips" id="pk-games" role="group" aria-label="Juego"></div>
+      </div>
+      <div>
+        <p class="step">2 · Tipo de pick</p>
+        <div class="chips sm wrapchips" id="pk-cats" role="group" aria-label="Tipo de pick"></div>
+      </div>
+      <div class="stack" id="pk-out"><div class="card"><p class="sub">Aquí aparecen los picks cuando elijas juego y tipo.</p></div></div>
+      <div class="grid2">
+        <a class="card" href="#momios"><strong>Momios</strong><span class="sub">Comparados entre plataformas</span></a>
+        <a class="card" href="#gallos"><strong>Gallos</strong><span class="sub">Gematría por juego y Top 25</span></a>
+      </div>
+    </section>
+
+    <!-- MOMIOS -->
+    <section class="view" id="v-momios">
+      <div><h1>Momios</h1><p class="sub">Jueves por la noche: qué da cada plataforma y qué tanto coinciden.</p></div>
+      <div>
+        <h2>49ers en Chargers, plataforma por plataforma</h2>
+        <div class="card">
+          <table>
+            <tr><th>Plataforma</th><th class="r">Línea SF</th><th class="r">Total</th><th class="r">SF</th><th class="r">LAC</th></tr>
+            <tr><td>DraftKings</td><td class="r">−10.5</td><td class="r">50.5</td><td class="r">−640</td><td class="r">+471</td></tr>
+            <tr><td>FanDuel</td><td class="r">−10.5</td><td class="r">50.5</td><td class="r">−800</td><td class="r">+560</td></tr>
+            <tr><td>BetMGM</td><td class="r">−10.5</td><td class="r">50.5</td><td class="r">−650</td><td class="r">+500</td></tr>
+            <tr><td>Circa</td><td class="r">−10.5</td><td class="r">51</td><td class="r">sin dato</td><td class="r">+500</td></tr>
+            <tr><td>Caesars</td><td class="r">sin dato</td><td class="r">sin dato</td><td class="r">−750</td><td class="r">+500</td></tr>
+            <tr><td>Fanatics</td><td class="r">sin dato</td><td class="r">sin dato</td><td class="r">−714</td><td class="r">+500</td></tr>
+          </table>
+          <div style="margin-top:12px">
+            <div class="meter good"><b>Línea −10.5: 6 de 6 plataformas con dato</b><span class="v">100%</span><div class="bar"><i style="width:100%"></i><i></i></div></div>
+            <div class="meter good"><b>Total 50.5: 4 de 5</b><span class="v">80%</span><div class="bar"><i style="width:80%"></i><i></i></div></div>
+            <div class="meter warn"><b>Chargers gana a +500: 4 de 6</b><span class="v">67%</span><div class="bar"><i style="width:67%"></i><i></i></div></div>
+          </div>
+          <p class="note" style="margin-top:10px">La línea cuenta también a BookMaker y Pinnacle, que están en −10.5. Donde menos coinciden es en el momio del ganador: 49ers va de −640 a −800. La línea abrió en −12.5 y el total en 47.5.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Jugadores</h2>
+        <div class="stack">
+          <div class="card pick">
+            <div class="hd"><h3>McCaffrey anota touchdown</h3><span class="agree hi">Coinciden</span></div>
+            <table>
+              <tr><th>Plataforma</th><th class="r">Momio</th><th class="r">Implícita</th></tr>
+              <tr><td>ESPN</td><td class="r">−350</td><td class="r">78%</td></tr>
+              <tr><td>SportsBettingDime</td><td class="r">−307</td><td class="r">75%</td></tr>
+              <tr><td>Novig</td><td class="r">71¢</td><td class="r">71%</td></tr>
+              <tr><td>Polymarket</td><td class="r">70¢</td><td class="r">70%</td></tr>
+            </table>
+            <p class="sub">Anotó en 6 de sus últimos 7 juegos y lleva 75% de los acarreos de 49ers dentro de la yarda 5. Chargers permite un touchdown por tierra por juego a corredores. Todos lo ven entre 70 y 78%: es la lectura más firme y la que menos paga.</p>
+          </div>
+          <div class="card pick">
+            <div class="hd"><h3>McCaffrey: más de 32.5 yardas por recepción</h3><span class="agree hi">Coinciden</span></div>
+            <table>
+              <tr><th>Plataforma</th><th class="r">Línea</th><th class="r">Implícita</th></tr>
+              <tr><td>ESPN</td><td class="r">32.5</td><td class="r">sin dato</td></tr>
+              <tr><td>Novig</td><td class="r">33 o más</td><td class="r">66%</td></tr>
+            </table>
+            <p class="sub">La superó en 5 de sus últimos 8 juegos y tiene tres o más recepciones en 11 de 13. El linebacker titular de Chargers, Daiyan Henley, no practicó al inicio de la semana.</p>
+          </div>
+          <div class="card pick">
+            <div class="hd"><h3>Kittle anota touchdown</h3><span class="agree mid">Coinciden a medias</span></div>
+            <table>
+              <tr><th>Plataforma</th><th class="r">Momio</th><th class="r">Implícita</th></tr>
+              <tr><td>Fanatics</td><td class="r">+135</td><td class="r">43%</td></tr>
+              <tr><td>SportsBettingDime</td><td class="r">+104</td><td class="r">49%</td></tr>
+              <tr><td>Novig</td><td class="r">47¢</td><td class="r">47%</td></tr>
+            </table>
+            <p class="sub">Lleva 10 touchdowns en 13 juegos y el laboratorio le registró 7 objetivos en zona roja en cinco juegos. Chargers cede 66 yardas por juego a alas cerradas, contra 53 de la liga. Su momio bajó de +154 a +104 en una plataforma: el mercado ya lo vio, y la diferencia entre casas es grande.</p>
+          </div>
+          <div class="card pick">
+            <div class="hd"><h3>McConkey anota touchdown</h3><span class="agree mid">Dos fuentes</span></div>
+            <table>
+              <tr><th>Plataforma</th><th class="r">Momio</th><th class="r">Implícita</th></tr>
+              <tr><td>Fanatics</td><td class="r">+185</td><td class="r">35%</td></tr>
+              <tr><td>Registro del laboratorio</td><td class="r">+175</td><td class="r">36%</td></tr>
+            </table>
+            <p class="sub">La lectura de sorpresa. Tres touchdowns en sus últimos cuatro juegos, y 49ers casi no permite anotar por tierra, así que los puntos de Chargers tendrían que llegar por aire.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2>Líneas de yardas</h2>
+        <div class="card">
+          <table>
+            <tr><th>Jugador</th><th class="r">Líneas vistas</th><th class="r">Diferencia</th></tr>
+            <tr><td>Purdy, pase</td><td class="r">261.5 · 263.5 · 264.5 · 265.5</td><td class="r">4</td></tr>
+            <tr><td>Herbert, pase</td><td class="r">218.5 · 221.5</td><td class="r">3</td></tr>
+            <tr><td>McCaffrey, tierra</td><td class="r">63.5 · 64.5</td><td class="r">1</td></tr>
+            <tr><td>Hampton, tierra</td><td class="r">56.5 · 58.5</td><td class="r">2</td></tr>
+          </table>
+          <p class="note" style="margin-top:10px">Fuentes, en orden: SportsBettingDime, ESPN, Fanatics y bet365 para Purdy; Fanatics y ESPN para el resto. La línea de Purdy está casi exacta en su promedio de la temporada (262 yardas por juego), así que ahí no vemos ventaja para ningún lado.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Una corrección nuestra</h3>
+          <p class="sub" style="margin-top:4px">El reporte de la mañana estimó la línea de yardas de Kittle en 49.5. El mercado la tiene cerca de 60: en Polymarket, 60 o más yardas cotiza en 48%. La estimada quedó unas 10 yardas abajo, así que esa lectura no entra a los Top Picks.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Cómo leer esto</h3>
+          <ul class="plain" style="margin-top:8px">
+            <li>Implícita es la probabilidad que el momio trae dentro, sin quitar la comisión de la casa.</li>
+            <li>Coinciden quiere decir que las plataformas dan casi el mismo número. Cuando no coinciden, conviene comparar antes de creerle a una sola.</li>
+            <li>Draftea no publica sus líneas fuera de su app; compáralas contra esta tabla.</li>
+            <li>Los momios se tomaron hoy entre la mañana y las 3 PM y se mueven hasta el inicio del juego.</li>
+          </ul>
+          <p class="note" style="margin-top:10px">Son lecturas para seguir el juego, no una recomendación de apostar. Solo para mayores de 18 años. <a href="#metodo" style="color:var(--accent)">Ver el método y su marcador</a>.</p>
+        </div>
+      </div>
+      <div><h2>Fuentes</h2><div class="card news" id="news-picks"></div></div>
+    
+      
+    </section>
+
+    <!-- GALLOS -->
+    <section class="view" id="v-gallos">
+      <div><h1>Gallos</h1><p class="sub">La lente de numerología. Toca un jugador para ver sus coincidencias.</p></div>
+        <div><h2>Protagonista por juego</h2><div class="card" id="gal-games"></div>
+        <p class="note" style="margin-top:6px">La gematría cuenta coincidencias numéricas entre nombres, fechas y números. Pesa poco y solo en juegos estelares: ahí va 5 de 5; en domingos, 7 de 19.</p></div>
+        <div><h2>Top 25 de gallos</h2><div class="card" id="gal-top"></div><p class="note" id="gal-note" style="margin-top:6px"></p></div>
+      
+    </section>
+
+    <!-- REPORTES -->
+    <section class="view" id="v-reportes">
+      <div>
+        <h1>Reportes</h1>
+        <p class="sub">Un reporte por cada juego de la semana 15: línea, matchups, coaches, narrativas con su historia, guiones y parlays por guion. Toca un juego para abrirlo.</p>
+      </div>
+      <div class="stack" id="rep-list"><div class="card"><p class="sub">Cargando el laboratorio…</p></div></div>
+    </section>
+
+    <!-- LAB -->
+    <section class="view" id="v-lab">
+      <div>
+        <h1>Lab</h1>
+        <p class="sub">Arma un boleto: elige el juego, los tipos de boleto y las lentes. El laboratorio arma un solo boleto que combina todo lo que elegiste, sin momios de −400 o más bajos.</p>
+      </div>
+      <div><p class="step">1 · Juego</p><div class="chips sm wrapchips" id="lb-games" role="group" aria-label="Juego"></div></div>
+      <div><p class="step">2 · Tipo de boleto (uno o varios)</p><div class="chips sm wrapchips" id="lb-types" role="group" aria-label="Tipo de boleto"></div></div>
+      <div><p class="step">3 · Lentes</p><div class="chips sm wrapchips" id="lb-lens" role="group" aria-label="Lentes"></div>
+        <p class="note" style="margin-top:6px">Árbitros, psicología y sociedad no están aquí porque no tienen un número por jugador; se leen en los reportes.</p></div>
+      <div><p class="step">4 · Piernas</p><div class="chips sm" id="lb-n" role="group" aria-label="Número de piernas"></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="lb-go">Armar boleto</button><button class="btn ghost" id="lb-alt" hidden>Otra combinación</button></div>
+      <div class="stack" id="lb-out"></div>
+      <a class="card go" href="#labfull"><h3>Abrir el laboratorio completo</h3><p class="sub">Calculadora de gematría, variables, tablero de la semana y el método con todas sus lentes.</p></a>
+    </section>
+
+    <!-- LAB COMPLETO -->
+    <section class="view" id="v-labfull">
+      <iframe id="lab-frame" title="Laboratorio de parlays NFL completo" sandbox="allow-scripts"></iframe>
+    </section>
+
+    <!-- MÁS -->
+    <section class="view" id="v-mas">
+      <div><h1>Más</h1><p class="sub">El resto de la app.</p></div>
+      <div class="grid2">
+        <a class="card" href="#momios"><strong>Momios</strong><span class="sub">Comparados entre plataformas</span></a>
+        <a class="card" href="#gallos"><strong>Gallos</strong><span class="sub">Gematría y Top 25</span></a>
+        <a class="card" href="#incentivos"><strong>Incentivos</strong><span class="sub">Bonos de contrato en juego</span></a>
+        <a class="card" href="#parlays"><strong>Parlays</strong><span class="sub">Boletos por hacer</span></a>
+        <a class="card" href="#nfl"><strong>NFL</strong><span class="sub">Calendario y posiciones</span></a>
+        <a class="card" href="#nba"><strong>NBA</strong><span class="sub">Juegos y posiciones</span></a>
+        <a class="card" href="#ligamx"><strong>Liga MX</strong><span class="sub">Clausura 2027</span></a>
+        <a class="card" href="#metodo"><strong>Método</strong><span class="sub">Lentes y marcador</span></a>
+      </div>
+      <p class="note">La calculadora de gematría, las variables y el método con todas sus lentes están en el laboratorio completo, que se abre desde la pestaña Lab.</p>
+    </section>
+
+    <!-- INCENTIVOS -->
+    <section class="view" id="v-incentivos">
+      <div><h1>Incentivos</h1><p class="sub" id="inc-up">Jugadores cerca de cobrar un bono de contrato.</p></div>
+      <div><h2>Por cobrar</h2><div class="stack" id="inc-rows"></div></div>
+      <div><h2>Ya cobrados</h2><div class="card"><table id="inc-done"></table></div></div>
+      <div class="card stack"><p class="sub" id="inc-score"></p><p class="sub" id="inc-defn"></p></div>
+    </section>
+
+    <!-- PARLAYS -->
+    <section class="view" id="v-parlays">
+      <div><h1>Parlays por hacer</h1><p class="sub">Los boletos armados en el laboratorio. (est.) quiere decir línea estimada: confirmarla antes de usarla.</p></div>
+      <div class="stack" id="par-list"></div>
+    </section>
+
+    <!-- NFL -->
+    <section class="view" id="v-nfl">
+      <div>
+        <h1>NFL · Semana 15</h1>
+        <p class="sub">Calendario, posiciones y resultados. Los reportes por juego están en <a href="#reportes" style="color:var(--accent)">Reportes</a>.</p>
+      </div>
+      <div>
+        <h2>Calendario</h2>
+        <div class="card" id="nfl-games"></div>
+        <p class="note" style="margin-top:6px">La barra muestra la probabilidad de ganar de cada equipo según el proveedor de datos. Los juegos sin barra todavía no la tienen.</p>
+      </div>
+      <div>
+        <h2>Posiciones AFC</h2>
+        <div class="card"><table id="afc"></table></div>
+      </div>
+      <div>
+        <h2>Posiciones NFC</h2>
+        <div class="card"><table id="nfc"></table></div>
+        <p class="note" style="margin-top:6px">La línea naranja separa a los siete que hoy entrarían a playoffs.</p>
+      </div>
+      <div>
+        <h2>Resultados de la semana 14</h2>
+        <div class="card" id="nfl-res"></div>
+      </div>
+      <div>
+        <h2>Noticias</h2>
+        <div class="card news" id="news-nfl"></div>
+      </div>
+    </section>
+
+    <!-- NBA -->
+    <section class="view" id="v-nba">
+      <div>
+        <h1>NBA</h1>
+        <p class="sub">Juegos de hoy y mañana, resultados de anoche y posiciones.</p>
+      </div>
+      <div><h2>Hoy</h2><div class="card" id="nba-today"></div></div>
+      <div><h2>Viernes 18</h2><div class="card" id="nba-tom"></div></div>
+      <div>
+        <h2>Del laboratorio</h2>
+        <div class="card">
+          <ul class="plain">
+            <li>Los jugadores que el modelo daba como casi seguros (60% o más) solo cumplieron 6 de 18 veces. Lo popular y de momio corto falla más de lo que aparenta.</li>
+            <li>Cuando falta la estrella, quien hereda su rol suele superar lo que el mercado espera de él.</li>
+            <li>Las rachas no se sostienen: no sirven solas como argumento.</li>
+            <li>El cansancio pesa más aquí que en cualquier otra liga: descanso, viajes y segundos juegos en noches seguidas.</li>
+          </ul>
+        </div>
+      </div>
+      <div><h2>Anoche</h2><div class="card" id="nba-res"></div></div>
+      <div><h2>Conferencia Oeste</h2><div class="card"><table id="west"></table></div></div>
+      <div><h2>Conferencia Este</h2><div class="card"><table id="east"></table></div>
+        <p class="note" style="margin-top:6px">Del 1 al 6 clasifican directo; del 7 al 10 juegan el play-in.</p></div>
+      <div><h2>Noticias</h2><div class="card news" id="news-nba"></div></div>
+    </section>
+
+    <!-- LIGA MX -->
+    <section class="view" id="v-ligamx">
+      <div>
+        <h1>Liga MX</h1>
+        <p class="sub">Entre torneos: lo que dejó el Apertura y lo que viene en el Clausura.</p>
+      </div>
+      <div class="card feat">
+        <span class="tag hot">Campeón Apertura 2026</span>
+        <div class="match">Cruz Azul</div>
+        <p class="sub">Global 3-3 contra Chivas y 5-4 en penales. Es su primer bicampeonato en torneos cortos.</p>
+        <div class="kv">
+          <div><span>Ida</span><strong>2-1</strong></div>
+          <div><span>Vuelta</span><strong>1-2</strong></div>
+          <div><span>Penales</span><strong>5-4</strong></div>
+        </div>
+      </div>
+      <div>
+        <h2>Clausura 2027</h2>
+        <div class="card">
+          <table>
+            <tr><td>Jornada 1</td><td class="r">8 al 10 de enero</td></tr>
+            <tr><td>Formato</td><td class="r">17 jornadas, sin fechas dobles</td></tr>
+            <tr><td>Pausa por Fecha FIFA</td><td class="r">22 al 30 de marzo</td></tr>
+            <tr><td>Fin de fase regular</td><td class="r">9 de mayo</td></tr>
+            <tr><td>Semifinales</td><td class="r">19 al 23 de mayo</td></tr>
+            <tr><td>Final</td><td class="r">27 y 30 de mayo</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2>Partidos para apuntar</h2>
+        <div class="card">
+          <table>
+            <tr><td>Atlante vs Cruz Azul</td><td class="r">J3 · 22 ene</td></tr>
+            <tr><td>Tigres vs Chivas</td><td class="r">J3 · 23 ene</td></tr>
+            <tr><td>América vs León</td><td class="r">J3 · 23 ene</td></tr>
+            <tr><td>Cruz Azul vs Monterrey</td><td class="r">J5 · 6 feb</td></tr>
+            <tr><td>Tigres vs Monterrey</td><td class="r">J15 · 24 abr</td></tr>
+            <tr><td>América vs Pumas</td><td class="r">J15 · 24 abr</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2>Cómo leemos una liguilla</h2>
+        <div class="card stack">
+          <p class="sub">Siete ingredientes, cada equipo de +2 a −2. Es una hipótesis para divertirse, no un modelo probado.</p>
+          <ul class="plain">
+            <li><strong>Dinero y TV:</strong> audiencia y mercados grandes.</li>
+            <li><strong>Proyecto de la federación:</strong> más mexicanos y jóvenes vendibles.</li>
+            <li><strong>Historia y sequía:</strong> el regreso de un gigante, récords.</li>
+            <li><strong>Ciclo del consentido:</strong> el campeón vigente suele repetir.</li>
+            <li><strong>Señales arbitrales:</strong> a quién favorecen las decisiones clave.</li>
+            <li><strong>Escenario final:</strong> quién cierra en casa.</li>
+            <li><strong>Mercado:</strong> el momio contra lo que quiere el público.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h2>Cómo nos fue en la final</h2>
+        <div class="card">
+          <div class="meter bad"><b>Campeón: dijimos Chivas, fue Cruz Azul</b><span class="v">✗</span></div>
+          <div class="meter good"><b>La serie se define en la vuelta</b><span class="v">✓</span></div>
+          <div class="meter good"><b>Ida: empate o Cruz Azul por la mínima</b><span class="v">✓</span></div>
+          <div class="meter good"><b>Chivas gana la vuelta</b><span class="v">✓</span></div>
+          <div class="meter good"><b>Anotan los mexicanos de Chivas</b><span class="v">✓</span></div>
+          <p class="note" style="margin-top:10px">Lección: para el título, el ciclo del consentido pesó más que la televisión o la sequía. Las otras lentes sirvieron para leer cada partido.</p>
+        </div>
+      </div>
+      <div><h2>Noticias</h2><div class="card news" id="news-mx"></div></div>
+    </section>
+
+    <!-- MÉTODO -->
+    <section class="view" id="v-metodo">
+      <div>
+        <h1>El método</h1>
+        <p class="sub">Cómo se arma cada análisis y qué tan bien ha funcionado. Se publica lo que acierta y lo que falla.</p>
+      </div>
+      <div>
+        <h2>Las lentes</h2>
+        <div class="card stack">
+          <div class="lens"><span class="w">Peso completo</span><div><strong>En la cancha.</strong> <span class="sub">Rol y volumen, matchup, descanso, viajes, lesiones, clima, guion del juego.</span></div></div>
+          <div class="lens"><span class="w">Peso medio</span><div><strong>Cabeza y dinero.</strong> <span class="sub">Presión, revancha, exequipo, bonos de contrato, movimiento de la línea.</span></div></div>
+          <div class="lens"><span class="w">Peso bajo</span><div><strong>Lo que no se ve.</strong> <span class="sub">Intereses de liga y televisión, árbitros, sociedad y, por diversión, gematría.</span></div></div>
+        </div>
+      </div>
+      <div>
+        <h2>Marcador del laboratorio NFL</h2>
+        <div class="card">
+          <p class="sub" style="margin-bottom:10px">Semana 14, salvo donde se indica. Muestras chicas: son pistas, no pruebas.</p>
+          <div class="meter good"><b>Jugadores con bono a un juego de distancia (8 de 9)</b><span class="v">89%</span><div class="bar"><i style="width:89%"></i><i></i></div></div>
+          <div class="meter good"><b>Favoritos locales por 5.5 o más (5 de 5)</b><span class="v">100%</span><div class="bar"><i style="width:100%"></i><i></i></div></div>
+          <div class="meter bad"><b>Favoritos locales por 3 o menos (0 de 3)</b><span class="v">0%</span><div class="bar"><i style="width:0%"></i><i></i></div></div>
+          <div class="meter good"><b>Proyecciones de 60% o más (6 de 9)</b><span class="v">67%</span><div class="bar"><i style="width:67%"></i><i></i></div></div>
+          <div class="meter warn"><b>Proyecciones de 50 a 59% (18 de 37)</b><span class="v">49%</span><div class="bar"><i style="width:49%"></i><i></i></div></div>
+          <div class="meter good"><b>Alertas de foco rojo que sí fallaron (4 de 4)</b><span class="v">100%</span><div class="bar"><i style="width:100%"></i><i></i></div></div>
+          <div class="meter good"><b>Gematría en juegos estelares, 5 semanas (5 de 5)</b><span class="v">100%</span><div class="bar"><i style="width:100%"></i><i></i></div></div>
+          <div class="meter bad"><b>Gematría en domingos, 2 semanas (7 de 19)</b><span class="v">37%</span><div class="bar"><i style="width:37%"></i><i></i></div></div>
+        </div>
+      </div>
+      <div>
+        <h2>Lo que hemos aprendido</h2>
+        <div class="card">
+          <ul class="plain">
+            <li>El dato histórico más fuerte manda. En el Monday Night pasado lo bajamos por la lluvia y las noticias del día, y acertó: Jacksonville ganó por 18.</li>
+            <li>El matchup que repite toda la prensa ya está en la línea. La presión de Pittsburgh era el tema de la semana y no registró una sola captura.</li>
+            <li>La lluvia castiga las yardas y sobre todo los touchdowns por pase; casi no cambia las recepciones.</li>
+            <li>El favorito contra un equipo hundido puede perder: los que ya no tienen nada que perder juegan sueltos.</li>
+            <li>Sin una línea real confirmada no se proyecta nada. Las estimadas salieron de moneda al aire.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Sobre esta app</h3>
+          <p class="sub" style="margin-top:4px">Es informativa. Los momios se muestran como dato y los Top Picks son lecturas para seguir el juego, no una recomendación de apostar. Los marcadores y probabilidades vienen de un proveedor de datos deportivos, y cada noticia enlaza a su fuente. La información es una foto del momento que aparece arriba, no se actualiza sola.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="pm" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pm-name" id="pm-sheet"></div></div>
+
+  <nav aria-label="Secciones">
+    <a href="#hoy" data-v="hoy">Hoy</a>
+    <a href="#picks" data-v="picks">Picks</a>
+    <a href="#reportes" data-v="reportes">Reportes</a>
+    <a href="#lab" data-v="lab">Lab</a>
+    <a href="#mas" data-v="mas">Más</a>
+  </nav>
+</div>
+
+<script>
+// ---------- Datos (foto del 17 dic 2026, 2:45 PM hora de Mazatlán) ----------
+const NFLN={ARI:"Cardinals",ATL:"Falcons",BAL:"Ravens",BUF:"Bills",CAR:"Panthers",CHI:"Bears",CIN:"Bengals",CLE:"Browns",DAL:"Cowboys",DEN:"Broncos",DET:"Lions",GB:"Packers",HOU:"Texans",IND:"Colts",JAC:"Jaguars",KC:"Chiefs",LV:"Raiders",LAC:"Chargers",LA:"Rams",MIA:"Dolphins",MIN:"Vikings",NE:"Patriots",NO:"Saints",NYG:"Giants",NYJ:"Jets",PHI:"Eagles",PIT:"Steelers",SF:"49ers",SEA:"Seahawks",TB:"Buccaneers",TEN:"Titans",WAS:"Commanders"};
+const NBAN={ATL:"Hawks",BOS:"Celtics",BKN:"Nets",CHA:"Hornets",CHI:"Bulls",CLE:"Cavaliers",DAL:"Mavericks",DEN:"Nuggets",DET:"Pistons",GSW:"Warriors",HOU:"Rockets",IND:"Pacers",LAC:"Clippers",LAL:"Lakers",MEM:"Grizzlies",MIA:"Heat",MIL:"Bucks",MIN:"Timberwolves",NOP:"Pelicans",NYK:"Knicks",OKC:"Thunder",ORL:"Magic",PHI:"76ers",PHX:"Suns",POR:"Trail Blazers",SAC:"Kings",SAS:"Spurs",TOR:"Raptors",UTA:"Jazz",WAS:"Wizards"};
+
+// [visitante, local, inicio UTC, prob visitante, prob local, etiqueta]
+const NFL_GAMES=[
+["SF","LAC","2026-12-18T01:15Z",83.3,16.7,"Jueves"],
+["SEA","PHI","2026-12-19T22:00Z",87.4,12.6,""],
+["CHI","BUF","2026-12-20T01:20Z",40.8,59.2,""],
+["MIA","GB","2026-12-20T18:00Z",10.7,89.3,""],
+["NO","TB","2026-12-20T18:00Z",27,73,""],
+["IND","TEN","2026-12-20T18:00Z",52.1,47.9,""],
+["ATL","WAS","2026-12-20T18:00Z",31.2,68.8,""],
+["CIN","CAR","2026-12-20T18:00Z",63.7,36.3,""],
+["CLE","NYG","2026-12-20T18:00Z",41,59,""],
+["BAL","PIT","2026-12-20T18:00Z",43.2,56.8,""],
+["JAC","HOU","2026-12-20T18:00Z",null,null,""],
+["NYJ","ARI","2026-12-20T21:05Z",null,null,""],
+["DEN","LV","2026-12-20T21:25Z",null,null,""],
+["DAL","LA","2026-12-20T21:25Z",null,null,""],
+["DET","MIN","2026-12-21T01:20Z",null,null,"Domingo noche"],
+["NE","KC","2026-12-22T01:15Z",null,null,"Lunes noche"]];
+// [visitante, puntos, local, puntos, etiqueta]
+const NFL_RES=[["MIN",10,"NE",9,"Jueves"],["TB",33,"BAL",32,""],["KC",20,"CIN",30,""],["HOU",19,"WAS",22,""],["ATL",13,"CLE",27,""],["DEN",24,"NYJ",22,""],["CHI",29,"MIA",23,""],["IND",27,"PHI",0,""],["NO",35,"CAR",52,""],["TEN",24,"DET",31,""],["LAC",41,"LV",18,""],["NYG",10,"SEA",38,""],["LA",12,"SF",27,""],["BUF",40,"GB",37,"Domingo noche"],["PIT",9,"JAC",27,"Lunes noche"]];
+// [equipo, récord, nota]
+const AFC=[["BUF","11-2",""],["DEN","10-3",""],["JAC","9-4",""],["CIN","9-4",""],["KC","9-4",""],["CLE","8-5",""],["PIT","8-5",""],["NE","7-6",""],["HOU","5-8",""],["LV","5-8",""],["NYJ","4-9",""],["BAL","4-9",""],["IND","4-9",""],["LAC","2-11","Eliminado"],["TEN","2-11","Eliminado"],["MIA","1-12","Eliminado"]];
+const NFC=[["SF","12-1","Ganó su división"],["CHI","11-2",""],["NYG","7-5-1",""],["CAR","7-6",""],["DET","10-3",""],["MIN","10-3",""],["SEA","8-5",""],["LA","7-6",""],["GB","7-6",""],["WAS","6-6-1",""],["TB","5-8",""],["DAL","5-8",""],["ARI","4-9","Eliminado"],["PHI","4-9",""],["ATL","3-10","Eliminado"],["NO","3-10","Eliminado"]];
+const INC=[["Ty Johnson","8 yardas por recepción","$125 mil","sábado"],["Emanuel Wilson","38 yardas por tierra","$250 mil","sábado"],["Tyler Allgeier","20 yardas por tierra","$1 millón","domingo"],["Hunter Henry","6 recepciones","$400 mil","lunes"],["Kenneth Walker","131 yardas totales","$200 mil","sábado"]];
+
+const NBA_TODAY=[["POR","IND","2026-12-18T00:00Z",55,45],["DAL","PHI","2026-12-18T00:00Z",26,74],["ATL","DEN","2026-12-18T02:00Z",38.3,61.7]];
+const NBA_TOM=[["GSW","TOR","2026-12-19T00:00Z",null,null],["NYK","WAS","2026-12-19T00:00Z",70.4,29.6],["OKC","CHA","2026-12-19T00:00Z",56.1,43.9],["ORL","BKN","2026-12-19T00:30Z",57.9,42.1],["UTA","BOS","2026-12-19T00:30Z",null,null],["CLE","DET","2026-12-19T00:30Z",null,null],["SAC","NOP","2026-12-19T01:00Z",null,null],["LAL","MIN","2026-12-19T01:00Z",null,null],["HOU","MEM","2026-12-19T01:00Z",null,null],["LAC","MIA","2026-12-19T01:00Z",null,null],["PHX","MIL","2026-12-19T01:00Z",null,null],["CHI","SAS","2026-12-19T01:00Z",null,null]];
+const NBA_RES=[["LAL",121,"MIN",118],["NYK",114,"NOP",113],["WAS",114,"BOS",119],["DAL",124,"BKN",118],["MIA",106,"MEM",113],["SAC",102,"OKC",113],["MIL",111,"HOU",122],["SAS",106,"TOR",93],["PHX",120,"DET",108],["CLE",130,"ORL",112],["GSW",106,"IND",129],["LAC",86,"CHA",109],["UTA",96,"CHI",131]];
+const WEST=[["SAS","23-5"],["LAL","20-6"],["HOU","20-7"],["MIN","20-8"],["MEM","19-9"],["DAL","15-10"],["DEN","14-10"],["POR","15-11"],["OKC","14-12"],["GSW","14-12"],["PHX","12-14"],["NOP","8-20"],["UTA","7-21"],["LAC","5-20"],["SAC","3-22"]];
+const EAST=[["BOS","19-8"],["PHI","18-9"],["MIA","17-9"],["ATL","15-10"],["DET","15-11"],["NYK","15-12"],["ORL","13-12"],["CHI","11-15"],["IND","11-15"],["CLE","11-16"],["TOR","10-16"],["BKN","9-17"],["WAS","9-18"],["CHA","8-17"],["MIL","5-23"]];
+
+// [liga, titular, fuente, url]
+const NEWS=[
+["NFL","Previa del jueves: 49ers, amplio favorito de visita ante Chargers","Sports Illustrated","https://www.si.com/betting/49ers-vs-chargers-prediction-odds-spread-injuries-trends-for-nfl-week-15-2026"],
+["NFL","Derwin James aparece como limitado en el primer reporte de lesiones de Chargers","Chargers.com","https://www.chargers.com/news/49ers-injury-report-derwin-james-week-15"],
+["NFL","Panorama de playoffs: los dos eliminados del fin de semana salieron de la NFC Sur","Bleacher Report · 15 dic","https://bleacherreport.com/articles/25545065-nfl-playoff-picture-week-15-afc-nfc-bracket-scenarios-2026-postseason-predictions"],
+["NBA","Celtics ganan la NBA Cup 2026 ante los Spurs","NBA.com · 11 dic","https://nba.com/game/sas-vs-bos-0062600001"],
+["NBA","Boston presume la mejor defensa de la liga y presiona a los Sixers en el Este","NBA.com · 14 dic","https://www.nba.com/news/starting-5-december-14-2026"],
+["Liga MX","El Clausura 2027 arranca el 8 de enero: calendario y partidos destacados","TUDN","https://www.tudn.com/futbol/liga-mx/calendario-de-partidos-del-clausura-2027-de-liga-mx-fechas-del-nuevo-torneo"],
+["Liga MX","Semifinales, final y clásicos: todas las fechas del nuevo torneo","Excélsior","https://www.excelsior.com.mx/deportes/calendario-oficial-clausura-2027-liga-mx-fechas-jornadas"],
+["Liga MX","Será un torneo de 17 jornadas y sin fechas dobles","Azteca Jalisco","https://www.aztecajalisco.com/deportes/oficial-la-liga-mx-revela-el-calendario-del-clausura-2027-asi-se-disputara-el-proximo-torneo/"]];
+
+// ---------- Dibujo ----------
+const $=id=>document.getElementById(id);
+const fmtT=iso=>new Date(iso).toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"});
+const fmtD=iso=>{const s=new Date(iso).toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short"});return s.replace(/\./g,"")};
+function gameRow(g,names,showDay){
+  const [a,h,iso,pa,ph,tag]=g;
+  const when=(showDay?fmtD(iso)+" · ":"")+fmtT(iso);
+  let prob="";
+  if(pa!=null) prob=`<div class="prob"><span>${Math.round(pa)}%</span><div class="bar"><i style="width:${pa}%"></i><i style="width:${ph}%"></i></div><span>${Math.round(ph)}%</span></div>`;
+  return `<div class="game"><div class="teams"><div class="team"><span class="abbr">${a}</span><span class="nick">${names[a]}</span></div><div class="team"><span class="abbr">${h}</span><span class="nick">${names[h]} · local</span></div></div><div class="side">${tag?`<span class="tag">${tag}</span>`:""}<span>${when}</span></div>${prob}</div>`;
+}
+function resRow(r,names){
+  const [a,as,h,hs,tag]=r, aw=as>hs;
+  return `<div class="game"><div class="teams"><div class="team ${aw?"win":"lose"}"><span class="abbr">${a}</span><span class="nick">${names[a]}</span></div><div class="team ${aw?"lose":"win"}"><span class="abbr">${h}</span><span class="nick">${names[h]}</span></div></div><div class="side" style="flex-direction:row;gap:12px;align-items:center">${tag?`<span class="tag">${tag}</span>`:""}<div><div class="sc team ${aw?"win":"lose"}">${as}</div><div class="sc team ${aw?"lose":"win"}">${hs}</div></div></div></div>`;
+}
+function table(rows,names,cut,withNote){
+  return `<tr><th class="r" style="width:26px">#</th><th>Equipo</th><th class="r">Récord</th>${withNote?"<th></th>":""}</tr>`+rows.map((r,i)=>`<tr class="${cut.includes(i+1)?"cut":""}"><td class="r">${i+1}</td><td><span class="abbr">${r[0]}</span>${names[r[0]]}</td><td class="r">${r[1]}</td>${withNote?`<td class="sub">${r[2]||""}</td>`:""}</tr>`).join("");
+}
+function news(list){return list.map(n=>`<a href="${n[3]}" target="_blank" rel="noopener"><strong>${n[1]}</strong><span><em>${n[0]}</em> · ${n[2]}</span></a>`).join("")}
+
+$("nba-hoy").innerHTML=NBA_TODAY.map(g=>gameRow(g,NBAN,false)).join("");
+$("nba-today").innerHTML=NBA_TODAY.map(g=>gameRow(g,NBAN,false)).join("");
+$("nba-tom").innerHTML=NBA_TOM.map(g=>gameRow(g,NBAN,false)).join("");
+$("nba-res").innerHTML=NBA_RES.map(r=>resRow(r,NBAN)).join("");
+$("west").innerHTML=table(WEST,NBAN,[6,10],false);
+$("east").innerHTML=table(EAST,NBAN,[6,10],false);
+$("nfl-games").innerHTML=NFL_GAMES.map(g=>gameRow(g,NFLN,true)).join("");
+$("nfl-res").innerHTML=NFL_RES.map(r=>resRow(r,NFLN)).join("");
+$("afc").innerHTML=table(AFC,NFLN,[7],true);
+$("nfc").innerHTML=table(NFC,NFLN,[7],true);
+$("news-hoy").innerHTML=news([NEWS[0],NEWS[3],NEWS[5],NEWS[2]]);
+$("news-nfl").innerHTML=news(NEWS.filter(n=>n[0]==="NFL"));
+$("news-nba").innerHTML=news(NEWS.filter(n=>n[0]==="NBA"));
+$("news-mx").innerHTML=news(NEWS.filter(n=>n[0]==="Liga MX"));
+$("news-picks").innerHTML=news([
+["Juego","Momios por plataforma: DraftKings, FanDuel, Circa, BookMaker y Pinnacle","Bleacher Nation","https://www.bleachernation.com/betting/2026/12/17/49ers-vs-chargers-odds/"],
+["Juego","Momios del ganador en siete plataformas","Dimers","https://www.dimers.com/nfl/odds"],
+["Juego","Línea y total en BetMGM","SportsGambler","https://www.sportsgambler.com/betting-tips/nfl/san-francisco-49ers-vs-los-angeles-chargers-prediction-odds-2026-12-17/"],
+["Jugadores","Yardas, pases de touchdown y anotadores","ESPN","https://www.espn.com/espn/betting/story/_/id/50444105/nfl-week-15-odds-49ers-chargers-betting-preview-props"],
+["Jugadores","Líneas de Fanatics","Fantasy Alarm","https://www.fantasyalarm.com/articles/nfl/nfl-best-bets/nfl-best-bets-thursday-night-football-49ers-vs-chargers-picks-12-17/200040"],
+["Jugadores","Anotadores y movimiento de momios","SportsBettingDime","https://www.sportsbettingdime.com/news/nfl/best-player-props-touchdown-picks-49ers-vs-chargers-tnf-dec-17/"],
+["Jugadores","Precios de McCaffrey y Kittle en Novig","Action Network","https://www.actionnetwork.com/news/tnf-best-bets-novig-promo-code-action-49ers-vs-chargers-thursday-night-football-picks-dec-17"],
+["Jugadores","Precios en Polymarket","Action Network","https://www.actionnetwork.com/nhl/49ers-vs-chargers-polymarket-odds-picks-week-15"]]);
+$("tnf-time").textContent=fmtT("2026-12-18T01:15Z");
+$("mx-days").textContent=Math.max(0,Math.ceil((new Date("2027-01-08T07:00Z")-new Date())/864e5));
+
+
+// ---------- Laboratorio (lab.json: copia de los datos de la página del laboratorio) ----------
+const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PK=[["td","Touchdown"],["rec","Recepciones"],["yds","Yardas recibidas"],["ry","Yardas por tierra"],["py","Yardas de pase"],["ptd","TDs de pase"],["tdh","TD héroe"]];
+const PKN=Object.fromEntries(PK);
+const sg=n=>(n>0?"+":"")+n;
+const dec=o=>o>0?1+o/100:1+100/(-o);
+const fair=p=>{p=Math.max(3,Math.min(97,p));return p>=50?-Math.round(p/(100-p)*100):Math.round((100-p)/p*100)};
+const imp=o=>o<0?-o/(-o+100)*100:100/(o+100)*100;
+let LAB=null,GAL={};
+function chips(el,items,isOn,fn){el.innerHTML=items.map(i=>`<button data-k="${esc(i[0])}" aria-pressed="${!!isOn(i[0])}">${esc(i[1])}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b)fn(b.dataset.k)}}
+const pl=n=>`<button class="pl" data-p="${esc(n)}">${esc(n)}</button>`;
+// juegos disponibles: estelares + domingo
+function scopes(){const o=Object.keys(LAB.prime).map(k=>[k,(k==="TNF"?"Jueves · ":k==="SNF"?"Dom. noche · ":k==="MNF"?"Lunes · ":"Sáb · ")+LAB.prime[k].game]);o.splice(3,0,["DOM","Domingo · todos"]);return o}
+const pool=k=>k==="DOM"?LAB.picks:(LAB.prime[k]||{}).picks||{};
+function pickRow(x,cat){
+  const td=cat==="td"||cat==="tdh", p=x[5];
+  const what=td?"Anota touchdown":`Más de ${x[4]}`;
+  const line=x[10]!=null?`línea ${esc(x[11]||"pública")} ${sg(x[10])}`:(cat==="tdh"&&x[12]!=null?`momio justo ${sg(x[12])}`:`línea ${esc(x[11]||"estimada")}`);
+  const avg=td?`anotó en ${x[8]}% de sus juegos`:`promedio ${x[8]}`;
+  return `<div class="prow"><div>${pl(x[0])}<span class="sub">${esc(x[1])} · ${esc(x[9])} · ${esc(x[3])} ${esc(x[2])}</span><span class="sub">${what} · ${line}</span><span class="sub">${avg} · base ${x[6]}% ${x[7]>=0?"+":"−"}${Math.abs(x[7])} de ajustes</span></div><span class="pp ${p>=60?"good":p>=50?"warn":""}">${p}%</span></div>`;
+}
+// ----- Picks: nada se muestra hasta elegir
+let PG=null,PC=null;
+function drawPicks(){
+  chips($("pk-games"),scopes(),k=>k===PG,k=>{PG=PG===k?null:k;drawPicks()});
+  chips($("pk-cats"),PK,k=>k===PC,k=>{PC=k;drawPicks()});
+  if(!PG||!PC){$("pk-out").innerHTML=`<div class="card"><p class="sub">${!PG&&!PC?"Aquí aparecen los picks cuando elijas juego y tipo.":!PG?"Falta elegir el juego.":"Falta elegir el tipo de pick."}</p></div>`;return}
+  const P=pool(PG);
+  $("pk-out").innerHTML=PK.filter(c=>c[0]===PC).map(c=>{const rows=P[c[0]]||[];return `<div><h2>${esc(c[1])}</h2><div class="card">${rows.length?rows.map(x=>pickRow(x,c[0])).join(""):`<p class="sub">Sin picks de este tipo para este juego.</p>`}</div></div>`}).join("")
+   +`<p class="note">${PG==="DOM"?"Los 15 más probables de cada tipo para el domingo 20.":esc(LAB.prime[PG].game+" · actualizado "+LAB.prime[PG].updated+".")} Línea estimada = mediana del jugador hasta que salga la pública.</p>`;
+}
+function drawGallos(){
+  const dates=Object.keys(LAB.jgallos).sort(), gs=LAB.jgallos[dates[dates.length-1]]||[];
+  $("gal-games").innerHTML=gs.map(g=>{const t=g.game.split(" @ ");return `<div class="prow"><div><strong>${esc(g.game)}</strong><span class="sub">${esc(g.win)} · ${esc(t[0])} ${g.A} hits, ${esc(t[1])} ${g.B} hits</span><span class="sub">Gallos: ${g.top.map(x=>`${pl(x[0])} (${x[2]})`).join(", ")}</span></div><span class="pp">${esc(g.prot||"Empate")}</span></div>`}).join("");
+  $("gal-top").innerHTML=LAB.jtop25.players.map((x,i)=>`<div class="prow"><div><span>${i+1}. ${pl(x[0])}${x[5]?" ★":""}</span><span class="sub">${esc(x[1])} · ${esc(x[6])} · ${esc(x[3])} ${esc(x[2])}</span><span class="sub">${x[4]} hits + ${x[7]} de narrativa${x[8]?": "+esc(x[8]):""}</span></div><span class="pp">${x[9]}</span></div>`).join("");
+  $("gal-note").textContent=LAB.jtop25.note;
+}
+const li=a=>`<ul class="plain">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+function ticket(t){return `<div><strong>${esc(t.name)}</strong>${t.note?`<p class="sub">${esc(t.note)}</p>`:""}<table style="margin-top:4px">${t.legs.map(l=>{const L=Array.isArray(l)?{pick:l[0],odds:l[1],why:l[2]}:l;return `<tr><td>${esc(L.pick)}<div class="sub">${esc(L.why)}</div></td><td class="r">${sg(L.odds)}</td></tr>`}).join("")}</table></div>`}
+function drawReports(){
+  $("rep-list").innerHTML=LAB.reports.map((r,i)=>`<details class="rep"><summary><span>${esc(r.title)}</span></summary><div class="in">
+    <p class="sub">${esc(r.line)}</p>
+    <div><h4>Novedades</h4>${li(r.changed||[])}</div>
+    <div><h4>Matchups que deciden</h4><div class="stack">${(r.matchups||[]).filter(m=>m[0]!=="Lesiones y estatus").map(m=>`<div><strong>${esc(m[0])}</strong><p class="sub">${esc(m[1])}</p></div>`).join("")}</div></div>
+    <div><h4>Coaches, gematría y árbitro</h4>${li(r.coaches||[])}</div>
+    <div><h4>Narrativas y su historia</h4><div class="stack">${(r.narr||[]).map(n=>`<div><strong>${esc(n[0])}</strong> <span class="tag">${esc(n[1])}</span><p class="sub">${esc(n[2])}</p></div>`).join("")}</div></div>
+    <div><h4>Guiones</h4>${(r.scripts||[]).map((x,j)=>`<div class="scn"><span class="n">${j+1}</span><div>${esc(x)}</div></div>`).join("")}</div>
+    <div><h4>Lectura</h4><p>${esc(r.read)}</p></div>
+    ${r.pending?`<div><h4>Falta confirmar</h4><p class="sub">${esc(r.pending)}</p></div>`:""}
+    ${(r.parlays||[]).length?`<div><h4>Parlays por guion</h4><div class="stack">${r.parlays.map(ticket).join("")}</div></div>`:""}
+    <p class="note">Actualizado ${esc(r.updated)}</p></div></details>`).join("");
+}
+function drawIncent(){
+  const I=LAB.incent;
+  $("inc-up").textContent=`Jugadores cerca de cobrar un bono de contrato. Actualizado ${I.updated}.`;
+  $("inc-rows").innerHTML=I.rows.map(r=>{const pct=Math.max(0,Math.min(100,Math.round(r.now/r.target*100)));return `<div class="card"><div class="meter ${r.status==="Este juego"?"good":"warn"}"><b>${pl(r.p)} <span class="sub">${esc(r.team)}</span></b><span class="v">${esc(r.pays)}</span><div class="bar"><i style="width:${pct}%"></i><i></i></div></div><p class="sub" style="margin-top:6px">Lleva ${r.now} de ${r.target} ${esc(r.k)}: le faltan ${r.togo}. Promedio ${r.avg}, últimos tres ${r.last3}. ${esc(r.game)} · ${esc(r.status)}.</p>${r.note?`<p class="note" style="margin-top:4px">${esc(r.note)}</p>`:""}</div>`}).join("");
+  $("inc-done").innerHTML=`<tr><th>Jugador</th><th>Necesitaba</th><th>Hizo</th><th class="r">Bono</th></tr>`+I.done.map(d=>`<tr><td>${esc(d.p)}</td><td>${esc(d.need)}</td><td>${esc(d.did)}</td><td class="r">${esc(d.pays)}</td></tr>`).join("");
+  $("inc-score").textContent=I.score; $("inc-defn").textContent=I.defn;
+}
+function drawPending(){
+  $("par-list").innerHTML=LAB.pending.map(b=>`<div class="card stack"><h3>${esc(b.title)}</h3><p class="sub">${esc(b.date)} · ${esc(b.status)}</p>${li(b.ideas||[])}${b.tickets.map(ticket).join("")}</div>`).join("");
+}
+
+// ----- Ficha del jugador
+function playerRows(n){const o=[];const add=(P,lab)=>{for(const c of PK)for(const x of(P[c[0]]||[]))if(x[0]===n)o.push([c[0],x,lab])};
+  for(const k in LAB.prime)add(LAB.prime[k].picks,k);add(LAB.picks,"DOM");
+  const seen=new Set();return o.filter(r=>{const k=r[0]+r[1][2];if(seen.has(k))return false;seen.add(k);return true})}
+function openPlayer(n){
+  const S=LAB.pstats[n], rows=playerRows(n), g=GAL[n];
+  const any=rows[0]&&rows[0][1], team=any?any[1]:(g?g[1]:""), pos=any?any[9]:(g?g[6]:"");
+  let h=`<div class="top"><div><h2 id="pm-name">${esc(n)}</h2><p class="sub">${esc([team,pos,any?any[3]+" "+any[2]:(g?g[2]:"")].filter(Boolean).join(" · "))}</p></div><button class="x" id="pm-x" aria-label="Cerrar ficha">×</button></div>`;
+  if(S){const i=S.info||{}, bd=i.birth?new Date(i.birth+"T12:00:00"):null;
+    const age=bd?Math.floor((new Date()-bd)/31557600000):null;
+    h+=`<div class="kv"><div><span>Número</span><strong>${i.jersey??"–"}</strong></div><div><span>Edad</span><strong>${age??"–"}</strong></div><div><span>Años en la liga</span><strong>${i.exp??"–"}</strong></div></div>`;
+    h+=`<p class="sub">${i.college?"Universidad: "+esc(i.college)+". ":""}${bd?"Cumpleaños: "+bd.toLocaleDateString("es-MX",{day:"numeric",month:"long"})+".":""}</p>`}
+  if(rows.length)h+=`<div><h2>Picks del modelo</h2><div class="card">${rows.map(r=>{const x=r[1],c=r[0],td=c==="td"||c==="tdh",p=x[5];return `<div class="prow"><div><strong>${esc(PKN[c])}${td?"":": más de "+x[4]}</strong><span class="sub">${x[10]!=null?"línea "+esc(x[11]||"pública")+" "+sg(x[10])+" · mercado "+Math.round(imp(x[10]))+"%":"línea "+esc(x[11]||"estimada")} · ${td?"anotó en "+x[8]+"% de sus juegos":"promedio "+x[8]}</span></div><span class="pp ${p>=60?"good":p>=50?"warn":""}">${p}%</span></div>`}).join("")}</div></div>`;
+  if(S&&S.adj&&S.adj.length)h+=`<div><h2>Qué mueve el número</h2><div class="card"><div class="adj">${S.adj.map(a=>`<b class="${a[1]>=0?"up":"dn"}">${a[1]>=0?"+":"−"}${Math.abs(a[1])}</b><span>${esc(a[0])} <span class="sub">(${esc(a[2]==="all"?"todo":a[2].split(",").map(k=>PKN[k]||k).join(", "))})</span></span>`).join("")}</div></div></div>`;
+  if(S&&S.log&&S.log.length){const L=S.log.slice(-6).reverse(), qb=L.some(r=>r[3]>0), rb=!qb&&L.reduce((a,r)=>a+r[7],0)>L.reduce((a,r)=>a+r[10],0);
+    const head=qb?["Sem","Rival","Comp","Yds","TD","INT","Tierra"]:rb?["Sem","Rival","Acarreos","Yds","TD","Rec","Yds rec"]:["Sem","Rival","Obj","Rec","Yds","TD"];
+    const cell=r=>qb?[r[0],r[1],r[2]+"/"+r[3],r[4],r[5],r[6],r[7]+"-"+r[8]]:rb?[r[0],r[1],r[7],r[8],r[9]+r[13],r[11],r[12]]:[r[0],r[1],r[10],r[11],r[12],r[13]];
+    h+=`<div><h2>Últimos juegos</h2><div class="card" style="overflow-x:auto"><table><tr>${head.map((x,i)=>`<th class="${i>1?"r":""}">${x}</th>`).join("")}</tr>${L.map(r=>`<tr>${cell(r).map((x,i)=>`<td class="${i>1?"r":""}">${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div></div>`}
+  if(g&&(g[4]||g[9]))h+=`<div><h2>Gematría <span class="tag">peso bajo</span></h2><div class="card"><p class="sub">${g[4]} hits + ${g[7]} de narrativa = puntaje ${g[9]}${g[8]?". "+esc(g[8]):""}</p>${(g[10]||[]).length?li(g[10]):""}</div></div>`;
+  if(!S&&!rows.length&&!g)h+=`<p class="sub">No hay ficha de este jugador en los datos de esta semana.</p>`;
+  $("pm-sheet").innerHTML=h;$("pm").hidden=false;$("pm-sheet").scrollTop=0;$("pm-x").focus();
+}
+function closePlayer(){$("pm").hidden=true}
+document.addEventListener("click",e=>{const b=e.target.closest("button.pl");if(b&&LAB){openPlayer(b.dataset.p);return}
+  if(e.target.id==="pm-x"||e.target.id==="pm")closePlayer()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
+
+// ----- Armador de boletos
+const TYPES=[["logico","Lógico"],["secundarios","Secundarios (líneas bajas)"],["tds","TDs"],["unsung","Héroes sin reflectores"],["sorpresa","Sorpresa"],["mistico","Místico"],["ml","Moneylines"],["mixto","Mezclado"]];
+const LENS=[["logica","Lógica y matchup"],["guion","Guion y tendencias"],["coaches","Coaches y uso"],["vegas","Vegas y mercado"],["conspi","Horario estelar"],["mistica","Numerología"]];
+const TYN=Object.fromEntries(TYPES),LNN=Object.fromEntries(LENS);
+let BG=null,BT=new Set(),BL=new Set(["logica","guion","coaches","vegas"]),BN=4,ROT=0;
+const lensOf=t=>/Horario estelar/.test(t)?"conspi":/Guion|Total esperado|ritmo|viaje|reloj|clima|lluvia|viento/i.test(t)?"guion":/snaps|zona roja|rol|atrapadas|drops|aDOT|fumbles|incentivo/i.test(t)?"coaches":/línea|público|mercado/i.test(t)?"vegas":"logica";
+function cands(scope,cats){const P=pool(scope),o=[];
+  for(const c of cats)for(const x of(P[c]||[])){
+    const S=LAB.pstats[x[0]],g=GAL[x[0]],adj=(S&&S.adj||[]).filter(a=>a[2]==="all"||a[2].split(",").includes(c==="tdh"?"td":c));
+    let sc=x[6],why=[],tags=new Set();
+    for(const a of adj){const l=lensOf(a[0]);if(BL.has(l)){sc+=a[1];tags.add(l);why.push(a)}}
+    const pub=x[10]!=null;
+    if(BL.has("vegas")&&pub){sc+=3+(x[5]-imp(x[10]))/4;tags.add("vegas")}
+    if(BL.has("mistica")&&g&&g[9]){sc+=g[9]*2;tags.add("mistica")}
+    if(!tags.size)tags.add("logica");
+    why.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+    const td=c==="td"||c==="tdh", odds=pub?x[10]:(c==="tdh"&&x[12]!=null?x[12]:td?fair(x[5]):-115);
+    o.push({n:x[0],team:x[1],game:x[2],cat:c,line:x[4],p:x[5],sc,odds,est:!pub,pick:td?`${x[0]} anota touchdown`:`${x[0]} más de ${x[4]} ${({rec:"recepciones",yds:"yardas recibidas",ry:"yardas por tierra",py:"yardas de pase",ptd:"TDs de pase"})[c]}`,
+      why:why.slice(0,2).map(a=>a[0]).join("; ")||(td?`Anotó en ${x[8]}% de sus juegos`:`Promedio de ${x[8]}`),tags:[...tags],gal:g?g[9]:0});
+  }
+  return o;
+}
+function games(scope){const W=LAB.wk.games,key=g=>g.a+" @ "+g.h;
+  if(scope==="DOM")return W.filter(g=>g.day===LAB.picksdate&&g.win!=="SNF");
+  const gm=LAB.prime[scope].game;return W.filter(g=>key(g)===gm)}
+function mlLeg(g,side,why){const i=side===g.a?0:1;return {n:"",team:side,game:g.a+" @ "+g.h,cat:"ml",p:g.prob[i],sc:g.prob[i],odds:g.ml[i],est:false,pick:`${side} gana`,why,tags:["vegas"],gal:0,ml:true}}
+function prot(g){const d=Object.keys(LAB.jgallos).sort().pop(),j=(LAB.jgallos[d]||[]).find(x=>x.game===g.a+" @ "+g.h);return j&&j.prot?j.prot:null}
+const MINODDS=-400; // se descartan momios de -400 o más bajos (pagan casi nada)
+function queue(type,scope,G){
+  const multi=G.length>1,fav=g=>g.fav,dog=g=>g.fav===g.a?g.h:g.a,by=(a,b)=>b.sc-a.sc;
+  const props=cands(scope,["rec","yds","ry","py","ptd"]).sort(by),tds=cands(scope,["td"]).sort(by),hero=cands(scope,["tdh"]).sort(by);
+  const low=props.filter(c=>(c.cat==="rec"&&c.line<=3.5)||(c.cat==="yds"&&c.line<=40.5)||(c.cat==="ry"&&c.line<=40.5));
+  const favs=G.filter(g=>Math.max(...g.prob)>=60).sort((a,b)=>Math.max(...b.prob)-Math.max(...a.prob));
+  const favML=favs.map(g=>mlLeg(g,fav(g),`El mercado le da ${Math.max(...g.prob)}% de ganar`));
+  let q=[];
+  if(type==="logico")q=favML.slice(0,1).concat(props);
+  else if(type==="secundarios")q=low;
+  else if(type==="tds")q=tds;
+  else if(type==="unsung"){const stars=new Set(tds.slice(0,3).map(c=>c.n)),l=low.filter(c=>!stars.has(c.n));for(let i=0;i<Math.max(hero.length,l.length);i++){if(hero[i])q.push(hero[i]);if(l[i])q.push(l[i])}}
+  else if(type==="sorpresa"){for(const g of G.slice().sort((a,b)=>Math.min(...b.prob)-Math.min(...a.prob))){const d=dog(g);q.push(mlLeg(g,d,`Underdog: el mercado le da ${Math.min(...g.prob)}%`));q=q.concat(tds.filter(c=>c.team===d).slice(0,1),props.filter(c=>c.team===d));if(!multi)break}}
+  else if(type==="mistico"){for(const g of G){const t=prot(g);if(t){const l=mlLeg(g,t,"Protagonista de gematría");l.tags=["mistica"];q.push(l);if(!multi)break}}
+    q=q.slice(0,1).concat(props.concat(tds).filter(c=>c.gal>0).sort((a,b)=>b.gal-a.gal||b.sc-a.sc),q.slice(1))}
+  else if(type==="ml")q=favML;
+  else if(type==="mixto")q=favML.slice(0,1).concat(tds.slice(0,1),props);
+  return q.map(l=>Object.assign({},l,{type}));
+}
+function buildOne(types,scope,n,rot){
+  const G=games(scope),multi=G.length>1,legs=[],used=new Set(),perTeam={},mlGame=new Set();let cut=0,cutEx="";
+  const Q=types.map(t=>{const all=queue(t,scope,G),ok=all.filter(l=>l.odds>MINODDS);
+    for(const l of all)if(l.odds<=MINODDS){cut++;if(!cutEx)cutEx=`${l.pick} ${sg(l.odds)}`}
+    const k=ok.length>n+rot?rot:0;return ok.slice(k)});
+  const cap=multi?2:Math.ceil(n*.75);
+  const valid=l=>{if(l.ml){if(mlGame.has(l.game))return false}else{if(used.has(l.n))return false;if((perTeam[l.team]||0)>=cap)return false}return true};
+  let moved=true;
+  while(legs.length<n&&moved){moved=false;
+    for(const q of Q){if(legs.length>=n)break;
+      while(q.length){const l=q.shift();if(!valid(l))continue;
+        legs.push(l);moved=true;if(l.ml)mlGame.add(l.game);else{used.add(l.n);perTeam[l.team]=(perTeam[l.team]||0)+1}break}}}
+  return {types,legs,cut,cutEx};
+}
+function tkHTML(t){
+  const head=t.types.map(x=>`<span class="tag hot">${esc(TYN[x])}</span>`).join(" ");
+  const cutNote=t.cut?`<p class="note">${t.cut===1?"Se descartó 1 opción":"Se descartaron "+t.cut+" opciones"} con momio de −400 o más bajo (por ejemplo, ${esc(t.cutEx)}).</p>`:"";
+  if(!t.legs.length)return `<div class="card tk stack"><div>${head}</div><p class="sub">No hay piernas que cumplan con esa selección en este juego.</p>${cutNote}</div>`;
+  const pay=t.legs.reduce((a,l)=>a*dec(l.odds),1), joint=t.legs.reduce((a,l)=>a*l.p/100,1)*100, est=t.legs.filter(l=>l.est).length;
+  const mix=t.legs.some(l=>l.ml&&l.type==="sorpresa")&&t.types.length>1;
+  return `<div class="card tk stack"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><div style="display:flex;gap:4px;flex-wrap:wrap">${head}</div><p class="sub" style="margin-top:4px">${t.legs.length} piernas · todas juntas ${joint<1?"menos de 1":Math.round(joint)}%</p></div><div class="pay num">x${pay.toFixed(1)}</div></div>
+   <div>${t.legs.map(l=>`<div class="prow"><div><span>${l.ml?`<strong>${esc(l.pick)}</strong>`:`${pl(l.n)} <strong>${esc(l.pick.slice(l.n.length))}</strong>`}</span><span class="sub">${esc(l.game)} · momio ${sg(l.odds)}${l.est?" (est.)":""}</span><span class="sub">${esc(l.why)}</span><span><span class="tag hot">${esc(TYN[l.type])}</span> ${l.tags.map(x=>`<span class="tag">${esc(LNN[x]||x)}</span>`).join(" ")}</span></div><span class="pp ${l.p>=60?"good":l.p>=50?"warn":""}">${l.p}%</span></div>`).join("")}</div>
+   ${t.legs.length<BN?`<p class="note">Solo salieron ${t.legs.length} piernas: no hay más opciones que cumplan con lo elegido.</p>`:""}
+   ${cutNote}
+   ${mix?`<p class="note">Ojo: Sorpresa apuesta por el underdog. Mezclada con otros tipos, el boleto puede contar dos historias opuestas.</p>`:""}
+   ${est?`<p class="note"><strong>${est} de ${t.legs.length} piernas usan línea estimada.</strong> Confírmalas antes de usar el boleto: en tu bitácora, los boletos automáticos con líneas estimadas salieron de moneda al aire.</p>`:""}</div>`;
+}
+function drawBuilder(){
+  chips($("lb-games"),scopes(),k=>k===BG,k=>{BG=k;ROT=0;drawBuilder()});
+  chips($("lb-types"),TYPES,k=>BT.has(k),k=>{BT.has(k)?BT.delete(k):BT.add(k);ROT=0;drawBuilder()});
+  chips($("lb-lens"),LENS,k=>BL.has(k),k=>{BL.has(k)?BL.delete(k):BL.add(k);drawBuilder()});
+  chips($("lb-n"),[3,4,5,6].map(x=>[String(x),String(x)]),k=>+k===BN,k=>{BN=+k;drawBuilder()});
+}
+function runBuilder(){
+  if(!BG||!BT.size){$("lb-out").innerHTML=`<div class="card"><p class="sub">${!BG?"Falta elegir el juego.":"Falta elegir al menos un tipo de boleto."}</p></div>`;return}
+  const same=BG!=="DOM";
+  $("lb-out").innerHTML=tkHTML(buildOne(TYPES.map(t=>t[0]).filter(t=>BT.has(t)),BG,BN,ROT))
+   +`<p class="note">El pago es la multiplicación de los momios${same?"; en un mismo juego la casa paga menos que eso":""}. La probabilidad conjunta supone que las piernas no dependen entre sí, y en un mismo juego sí dependen. Son lecturas del modelo, no una recomendación de apostar. Solo para mayores de 18.</p>`;
+  $("lb-alt").hidden=false;
+}
+$("lb-go").onclick=()=>{ROT=0;runBuilder()};
+$("lb-alt").onclick=()=>{ROT++;runBuilder()};
+
+fetch("lab.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{LAB=d;
+  for(const k in d.prime)for(const x of(d.prime[k].all||[]))if(!GAL[x[0]]||x[9]>GAL[x[0]][9])GAL[x[0]]=x;
+  for(const x of(d.jtop25.all||[]))if(!GAL[x[0]]||x[9]>GAL[x[0]][9])GAL[x[0]]=x;
+  drawPicks();drawGallos();drawReports();drawIncent();drawPending();drawBuilder()})
+ .catch(()=>{const m=`<p class="sub">No se pudieron cargar los datos del laboratorio. Vuelve a abrir la app; si sigue igual, falta el archivo lab.json junto a la página.</p>`;$("pk-out").innerHTML=`<div class="card">${m}</div>`;$("rep-list").innerHTML=`<div class="card">${m}</div>`;$("lb-out").innerHTML=`<div class="card">${m}</div>`});
+
+// ---------- Pestañas ----------
+const VIEWS=["hoy","picks","reportes","lab","labfull","mas","momios","gallos","incentivos","parlays","nfl","nba","ligamx","metodo"];
+const NAVOF={hoy:"hoy",picks:"picks",momios:"picks",gallos:"picks",reportes:"reportes",lab:"lab",labfull:"lab"};
+function show(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"hoy";
+  VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));
+  const cur=NAVOF[v]||"mas";
+  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $("main").classList.toggle("full",v==="labfull");
+  if(v==="labfull"&&!$("lab-frame").getAttribute("src"))$("lab-frame").setAttribute("src","lab.html");
+  closePlayer();$("main").scrollTop=0;
+}
+addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>
