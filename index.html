@@ -139,6 +139,13 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
 .tk .pay{font-family:var(--display);font-weight:700;font-size:30px;line-height:1}
 #v-labfull{height:100%;gap:0}
 #v-labfull iframe{flex:1;width:100%;border:0;background:#fff}
+.seg{display:flex;background:var(--track);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.05em;text-transform:uppercase;padding:8px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.alert{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.alert:last-child{border-bottom:0;padding-bottom:0}.alert:first-child{padding-top:0}
+.alert .k{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;color:#fff;white-space:nowrap;margin-top:2px}
+.k.bday{background:#7A4CC2}.k.bono{background:var(--good)}.k.les{background:var(--bad)}.k.clima{background:#2F6DB5}.k.dato{background:var(--warn)}
 .note{font-size:13px;color:var(--muted)}
 .lens{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
 .lens .w{font-family:var(--display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);white-space:nowrap}
@@ -151,7 +158,7 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
 <div class="app">
   <header>
     <div class="brand">Top <b>Picks</b></div>
-    <div class="stamp" id="stamp">Datos: jue 17 dic 2026, 4:00 PM</div>
+    <div class="stamp" id="stamp">Datos: jue 17 dic 2026, 6:30 PM</div>
   </header>
 
   <main id="main">
@@ -160,6 +167,10 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
       <div>
         <h1 id="hoy-title">Jueves 17 de diciembre</h1>
         <p class="sub">Un juego de NFL y tres de NBA esta noche. Horarios en tu hora local.</p>
+      </div>
+      <div>
+        <h2>Alertas</h2>
+        <div class="card" id="alerts"><p class="sub">Cargando alertas…</p></div>
       </div>
       <div class="card feat">
         <span class="tag hot">Thursday Night Football</span>
@@ -197,6 +208,14 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
         <h1>Picks</h1>
         <p class="sub">Elige un juego y un tipo de pick. Toca el nombre de un jugador para abrir su ficha.</p>
       </div>
+      <div class="seg" id="pk-lg" role="group" aria-label="Liga"><button data-k="nfl" aria-pressed="true">NFL</button><button data-k="nba" aria-pressed="false">NBA</button></div>
+      <div class="stack" id="pk-nba" hidden style="gap:18px">
+        <p class="note" id="nba-date"></p>
+        <div><p class="step">1 · Juego</p><div class="chips sm wrapchips" id="nk-games" role="group" aria-label="Juego NBA"></div></div>
+        <div><p class="step">2 · Tipo de pick</p><div class="chips sm wrapchips" id="nk-cats" role="group" aria-label="Tipo de pick NBA"></div></div>
+        <div class="stack" id="nk-out"><div class="card"><p class="sub">Aquí aparecen los picks cuando elijas juego y tipo.</p></div></div>
+      </div>
+      <div class="stack" id="pk-nfl" style="gap:18px">
       <div>
         <p class="step">1 · Juego</p>
         <div class="chips sm wrapchips" id="pk-games" role="group" aria-label="Juego"></div>
@@ -206,6 +225,7 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
         <div class="chips sm wrapchips" id="pk-cats" role="group" aria-label="Tipo de pick"></div>
       </div>
       <div class="stack" id="pk-out"><div class="card"><p class="sub">Aquí aparecen los picks cuando elijas juego y tipo.</p></div></div>
+      </div>
       <div class="grid2">
         <a class="card" href="#momios"><strong>Momios</strong><span class="sub">Comparados entre plataformas</span></a>
         <a class="card" href="#gallos"><strong>Gallos</strong><span class="sub">Gematría por juego y Top 25</span></a>
@@ -339,6 +359,18 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
         <h1>Lab</h1>
         <p class="sub">Arma un boleto: elige el juego, los tipos de boleto y las lentes. El laboratorio arma un solo boleto que combina todo lo que elegiste, sin momios de −400 o más bajos.</p>
       </div>
+      <div class="seg" id="lb-lg" role="group" aria-label="Liga"><button data-k="nfl" aria-pressed="true">NFL</button><button data-k="nba" aria-pressed="false">NBA</button></div>
+      <div class="stack" id="lb-nba" hidden style="gap:18px">
+        <p class="note" id="nba-date2"></p>
+        <div><p class="step">1 · Juego</p><div class="chips sm wrapchips" id="nb-games" role="group" aria-label="Juego NBA"></div></div>
+        <div><p class="step">2 · Tipo de boleto (uno o varios)</p><div class="chips sm wrapchips" id="nb-types" role="group" aria-label="Tipo de boleto NBA"></div></div>
+        <div><p class="step">3 · Lentes</p><div class="chips sm wrapchips" id="nb-lens" role="group" aria-label="Lentes NBA"></div></div>
+        <div><p class="step">4 · Pago</p><div class="chips sm wrapchips" id="nb-pay" role="group" aria-label="Meta de pago"></div>
+          <p class="note" style="margin-top:6px">Tu regla en la NBA: nada que pague menos de x5. El boleto suma piernas hasta llegar a la meta.</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="nb-go">Armar boleto</button><button class="btn ghost" id="nb-alt" hidden>Otra combinación</button></div>
+        <div class="stack" id="nb-out"></div>
+      </div>
+      <div class="stack" id="lb-nfl" style="gap:18px">
       <div><p class="step">1 · Juego</p><div class="chips sm wrapchips" id="lb-games" role="group" aria-label="Juego"></div></div>
       <div><p class="step">2 · Tipo de boleto (uno o varios)</p><div class="chips sm wrapchips" id="lb-types" role="group" aria-label="Tipo de boleto"></div></div>
       <div><p class="step">3 · Lentes</p><div class="chips sm wrapchips" id="lb-lens" role="group" aria-label="Lentes"></div>
@@ -346,6 +378,7 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
       <div><p class="step">4 · Piernas</p><div class="chips sm" id="lb-n" role="group" aria-label="Número de piernas"></div></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="lb-go">Armar boleto</button><button class="btn ghost" id="lb-alt" hidden>Otra combinación</button></div>
       <div class="stack" id="lb-out"></div>
+      </div>
       <a class="card go" href="#labfull"><h3>Abrir el laboratorio completo</h3><p class="sub">Calculadora de gematría, variables, tablero de la semana y el método con todas sus lentes.</p></a>
     </section>
 
@@ -382,6 +415,7 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
     <section class="view" id="v-parlays">
       <div><h1>Parlays por hacer</h1><p class="sub">Los boletos armados en el laboratorio. (est.) quiere decir línea estimada: confirmarla antes de usarla.</p></div>
       <div class="stack" id="par-list"></div>
+      <div><h2 id="par-nba-h">Boletos del laboratorio NBA</h2><div class="stack" id="par-nba"></div></div>
     </section>
 
     <!-- NFL -->
@@ -420,6 +454,7 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
         <h1>NBA</h1>
         <p class="sub">Juegos de hoy y mañana, resultados de anoche y posiciones.</p>
       </div>
+      <a class="card go" href="#picks" id="nba-go"><span class="tag hot">Picks NBA</span><h3 style="margin-top:8px">Probabilidades del laboratorio NBA</h3><p class="sub" id="nba-go-sub">Puntos, rebotes, asistencias, combinadas y moneyline. En Picks, elige NBA.</p></a>
       <div><h2>Hoy</h2><div class="card" id="nba-today"></div></div>
       <div><h2>Viernes 18</h2><div class="card" id="nba-tom"></div></div>
       <div>
@@ -751,7 +786,7 @@ function openPlayer(n){
   $("pm-sheet").innerHTML=h;$("pm").hidden=false;$("pm-sheet").scrollTop=0;$("pm-x").focus();
 }
 function closePlayer(){$("pm").hidden=true}
-document.addEventListener("click",e=>{const b=e.target.closest("button.pl");if(b&&LAB){openPlayer(b.dataset.p);return}
+document.addEventListener("click",e=>{const b=e.target.closest("button.pl");if(b&&b.dataset.lg==="nba"&&NBA){openNBA(b.dataset.p);return}if(b&&LAB){openPlayer(b.dataset.p);return}
   if(e.target.id==="pm-x"||e.target.id==="pm")closePlayer()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
 
@@ -788,7 +823,7 @@ function queue(type,scope,G){
   const props=cands(scope,["rec","yds","ry","py","ptd"]).sort(by),tds=cands(scope,["td"]).sort(by),hero=cands(scope,["tdh"]).sort(by);
   const low=props.filter(c=>(c.cat==="rec"&&c.line<=3.5)||(c.cat==="yds"&&c.line<=40.5)||(c.cat==="ry"&&c.line<=40.5));
   const favs=G.filter(g=>Math.max(...g.prob)>=60).sort((a,b)=>Math.max(...b.prob)-Math.max(...a.prob));
-  const favML=favs.map(g=>mlLeg(g,fav(g),`El mercado le da ${Math.max(...g.prob)}% de ganar`));
+  const favML=favs.map(g=>mlLeg(g,fav(g),`El mercado le da ${Math.max(...g.prob)}% de ganar`)).filter(l=>l.odds>MINODDS);
   let q=[];
   if(type==="logico")q=favML.slice(0,1).concat(props);
   else if(type==="secundarios")q=low;
@@ -847,8 +882,154 @@ $("lb-alt").onclick=()=>{ROT++;runBuilder()};
 fetch("lab.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{LAB=d;
   for(const k in d.prime)for(const x of(d.prime[k].all||[]))if(!GAL[x[0]]||x[9]>GAL[x[0]][9])GAL[x[0]]=x;
   for(const x of(d.jtop25.all||[]))if(!GAL[x[0]]||x[9]>GAL[x[0]][9])GAL[x[0]]=x;
-  drawPicks();drawGallos();drawReports();drawIncent();drawPending();drawBuilder()})
+  drawPicks();drawGallos();drawReports();drawIncent();drawPending();drawBuilder();drawAlerts()})
  .catch(()=>{const m=`<p class="sub">No se pudieron cargar los datos del laboratorio. Vuelve a abrir la app; si sigue igual, falta el archivo lab.json junto a la página.</p>`;$("pk-out").innerHTML=`<div class="card">${m}</div>`;$("rep-list").innerHTML=`<div class="card">${m}</div>`;$("lb-out").innerHTML=`<div class="card">${m}</div>`});
+
+
+// ---------- NBA (nba.json: resultados del modelo de la página NBA picks) ----------
+let NBA=null;
+const NK=[["pts","Puntos"],["reb","Rebotes"],["ast","Asistencias"],["pr","Pts + Reb"],["pa","Pts + Ast"],["ra","Reb + Ast"],["pra","Pts + Reb + Ast"],["ml","Moneyline"]];
+const NKN=Object.fromEntries(NK);
+const nbaGames=()=>NBA.games.map(g=>[g[0]+"@"+g[1],`${g[0]} @ ${g[1]}`]);
+const inGame=(gk,tm)=>gk==="ALL"||gk.split("@").includes(tm);
+const nbaTeam=t=>(NBA.teamNames||{})[t]||t;
+const npl=n=>`<button class="pl" data-lg="nba" data-p="${esc(n)}">${esc(n)}</button>`;
+const ppc=p=>`<span class="pp ${p>=60?"good":p>=50?"warn":""}">${p}%</span>`;
+function nbaPropRow(n,pl,r){
+  return `<div class="prow"><div>${npl(n)}<span class="sub">${esc(pl.tm)} · ${esc(pl.pos||"")} · ${pl.home?"vs":"en"} ${esc(pl.op)} · ${esc(pl.t)}</span><span class="sub">${esc(NKN[r.k])}: más de ${r.line} · ${r.odds!=null?"momio "+sg(r.odds):"línea "+esc(r.src)}</span><span class="sub">promedio ${r.avg} (últimos 4: ${r.avg4}) · la superó en ${r.hits} de ${r.gp} · base ${r.base}% ${r.a>=0?"+":"−"}${Math.abs(r.a)}${pl.dud?" · <b>en duda</b>":""}</span></div>${ppc(r.p)}</div>`}
+function nbaMLRow(t){return `<div class="prow"><div><strong>${esc(nbaTeam(t.tm))}</strong><span class="sub">${t.home?"vs":"en"} ${esc(nbaTeam(t.op))} · ${esc(t.t)} · récord ${esc(t.rec)}</span><span class="sub">Gana · momio ${sg(t.odds)} · mercado ${t.m}%${t.a?` ${t.a>=0?"+":"−"} ${Math.abs(t.a)} de ajustes`:""}</span></div>${ppc(t.p)}</div>`}
+let NG=null,NC=null;
+function drawNBAPicks(){
+  chips($("nk-games"),[["ALL","Todos"]].concat(nbaGames()),k=>k===NG,k=>{NG=k;drawNBAPicks()});
+  chips($("nk-cats"),NK,k=>k===NC,k=>{NC=k;drawNBAPicks()});
+  if(!NG||!NC){$("nk-out").innerHTML=`<div class="card"><p class="sub">${!NG&&!NC?"Aquí aparecen los picks cuando elijas juego y tipo.":!NG?"Falta elegir el juego.":"Falta elegir el tipo de pick."}</p></div>`;return}
+  let html;
+  if(NC==="ml"){const T=NBA.teams.filter(t=>inGame(NG,t.tm)).sort((a,b)=>b.p-a.p);html=T.map(nbaMLRow).join("")}
+  else{const R=[];for(const n in NBA.players){const pl=NBA.players[n];if(!inGame(NG,pl.tm))continue;const r=pl.props.find(x=>x.k===NC);if(r)R.push([n,pl,r])}
+    R.sort((a,b)=>b[2].p-a[2].p);html=R.slice(0,NG==="ALL"?20:40).map(x=>nbaPropRow(...x)).join("")}
+  $("nk-out").innerHTML=`<div><h2>${esc(NKN[NC])}</h2><div class="card">${html||`<p class="sub">Sin picks de este tipo para este juego.</p>`}</div></div><p class="note">Modelo del laboratorio NBA: porcentaje de juegos sobre la línea (los últimos 4 pesan doble) más ajustes de las nueve lentes. Línea estimada = mediana del jugador; los momios del ganador son de referencia de SportRadar.</p>`;
+}
+function openNBA(n){
+  const pl=NBA.players[n];if(!pl){$("pm-sheet").innerHTML=`<div class="top"><h2 id="pm-name">${esc(n)}</h2><button class="x" id="pm-x" aria-label="Cerrar ficha">×</button></div><p class="sub">Sin ficha en los datos NBA.</p>`;$("pm").hidden=false;return}
+  const bd=pl.bday?new Date(pl.bday+"T12:00:00"):null,age=bd?Math.floor((new Date(NBA.date+"T12:00:00")-bd)/31557600000):null;
+  const best=pl.props.slice().sort((a,b)=>b.p-a.p)[0];
+  let h=`<div class="top"><div><h2 id="pm-name">${esc(n)}</h2><p class="sub">${esc(nbaTeam(pl.tm))} · ${esc(pl.pos||"")} · ${pl.home?"vs":"en"} ${esc(nbaTeam(pl.op))} · ${esc(pl.t)}</p></div><button class="x" id="pm-x" aria-label="Cerrar ficha">×</button></div>`;
+  {const kv=[["Número",pl.num],["Edad",age],["Juegos esta temporada",best?best.gp:null]].filter(x=>x[1]!=null);if(kv.length)h+=`<div class="kv">${kv.map(x=>`<div><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("")}</div>`}
+  if(bd)h+=`<p class="sub">Cumpleaños: ${bd.toLocaleDateString("es-MX",{day:"numeric",month:"long"})}.</p>`;
+  if(pl.dud)h+=`<p class="sub"><b>En duda para el juego.</b></p>`;
+  h+=`<div><h2>Picks del modelo</h2><div class="card">${pl.props.slice().sort((a,b)=>b.p-a.p).map(r=>`<div class="prow"><div><strong>${esc(NKN[r.k])}: más de ${r.line}</strong><span class="sub">${r.odds!=null?"momio "+sg(r.odds):"línea "+esc(r.src)} · promedio ${r.avg} · ${r.hits} de ${r.gp} · consistencia ${esc(r.cons)}</span></div>${ppc(r.p)}</div>`).join("")}</div></div>`;
+  if(best&&best.adj.length)h+=`<div><h2>Qué mueve el número</h2><p class="sub" style="margin-bottom:6px">Para su mejor línea: ${esc(NKN[best.k])}.</p><div class="card"><div class="adj">${best.adj.map(a=>`<b class="${a[1]>=0?"up":"dn"}">${a[1]>=0?"+":"−"}${Math.abs(a[1])}</b><span>${esc(a[0])}</span>`).join("")}</div></div></div>`;
+  if(pl.log&&pl.log.length)h+=`<div><h2>Últimos juegos</h2><div class="card" style="overflow-x:auto"><table><tr><th>Fecha</th><th>Rival</th><th>Res.</th><th class="r">Min</th><th class="r">Pts</th><th class="r">Reb</th><th class="r">Ast</th></tr>${pl.log.slice().reverse().map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.op.replace("@","en "))}</td><td>${esc(r.res)}</td><td class="r">${r.min}</td><td class="r">${r.pts}</td><td class="r">${r.reb}</td><td class="r">${r.ast}</td></tr>`).join("")}</table></div></div>`;
+  if(pl.hist){const H=pl.hist;h+=`<div><h2>Contra ${esc(nbaTeam(pl.op))} en su carrera</h2><div class="card"><p class="sub">${H[0]} juegos: ${H[2]} puntos, ${H[3]} rebotes y ${H[4]} asistencias en ${H[1]} minutos.</p>${(H[5]||[]).length?`<p class="sub" style="margin-top:6px">Últimos ${H[5].length}: ${H[5].map(x=>x.join("-")).join(" · ")} (pts-reb-ast)</p>`:""}</div></div>`}
+  if((pl.narr||[]).length)h+=`<div><h2>Narrativa</h2><div class="card">${li(pl.narr)}</div></div>`;
+  $("pm-sheet").innerHTML=h;$("pm").hidden=false;$("pm-sheet").scrollTop=0;$("pm-x").focus();
+}
+// ----- Armador NBA
+const NTYPES=[["logico","Lógico"],["heroes","Héroes sin reflectores"],["comb","Combinadas"],["sorpresa","Sorpresa"],["ml","Moneylines"]];
+const NTYN=Object.fromEntries(NTYPES);
+const NPAY=[["5","Normal · x5 o más"],["20","Medio soñador · ~x20"],["40","Soñador soñador · x40+"]];
+let NBG=null,NBT=new Set(),NBL=null,NBP=5,NROT=0,NLRX=[];
+function nlens(txt){for(const l of NLRX)if(l[2].test(txt))return l[0];return "rol"}
+function nCands(gk,keys){const o=[];
+  for(const n in NBA.players){const pl=NBA.players[n];if(!inGame(gk,pl.tm))continue;
+    for(const r of pl.props){if(!keys.includes(r.k))continue;
+      let sc=r.base,tags=new Set(),why=[];
+      for(const a of r.adj){const l=nlens(a[0]);if(NBL.has(l)){sc+=a[1];tags.add(l);why.push(a)}}
+      if(!tags.size)tags.add("rol");why.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+      o.push({n,team:pl.tm,game:(pl.home?pl.op+" @ "+pl.tm:pl.tm+" @ "+pl.op),k:r.k,p:r.p,sc,line:r.line,odds:r.odds!=null?r.odds:-115,est:r.odds==null,
+        pick:`${n} más de ${r.line} ${NKN[r.k].toLowerCase()}`,why:why.slice(0,2).map(a=>a[0]).join("; ")||`Promedio ${r.avg}; la superó en ${r.hits} de ${r.gp}`,tags:[...tags],avg:r.avg})}}
+  return o}
+function nML(t,why){return {ml:true,team:t.tm,game:(t.home?t.op+" @ "+t.tm:t.tm+" @ "+t.op),p:t.p,sc:t.p,odds:t.odds,est:false,pick:`${nbaTeam(t.tm)} gana`,why,tags:["mercado"]}}
+function nQueue(type,gk){const by=(a,b)=>b.sc-a.sc,T=NBA.teams.filter(t=>inGame(gk,t.tm));
+  const favs=T.filter(t=>t.p>=60&&t.odds>MINODDS).sort((a,b)=>b.p-a.p).map(t=>nML(t,`Nuestra probabilidad ${t.p}% (mercado ${t.m}%)`));
+  let q=[];
+  if(type==="logico"){const best={};for(const c of nCands(gk,["pts","reb","ast"]))if(!best[c.n]||c.sc>best[c.n].sc)best[c.n]=c;q=favs.slice(0,2).concat(Object.values(best).sort(by))}
+  else if(type==="heroes"){const top={};for(const n in NBA.players){const pl=NBA.players[n],r=pl.props.find(x=>x.k==="pts");if(r&&(!top[pl.tm]||r.avg>top[pl.tm][1]))top[pl.tm]=[n,r.avg]}
+    const stars=new Set(Object.values(top).map(x=>x[0]));
+    q=nCands(gk,["pts","reb","ast"]).filter(c=>!stars.has(c.n)&&((c.k==="pts"&&c.line<=14.5)||(c.k==="reb"&&c.line<=6.5)||(c.k==="ast"&&c.line<=4.5))).sort(by)}
+  else if(type==="comb")q=nCands(gk,["pr","pa","ra","pra"]).sort(by);
+  else if(type==="sorpresa"){const dogs=T.filter(t=>t.p>=25&&t.p<50).sort((a,b)=>b.p-a.p);for(const t of dogs){q.push(nML(t,`Underdog: nuestra probabilidad ${t.p}% (mercado ${t.m}%)`));q=q.concat(nCands(gk,["pts","reb","ast"]).filter(c=>c.team===t.tm).sort(by).slice(0,2))}}
+  else if(type==="ml")q=T.slice().sort((a,b)=>b.p-a.p).map(t=>nML(t,`Nuestra probabilidad ${t.p}% (mercado ${t.m}%)`));
+  return q.map(l=>Object.assign({},l,{type}))}
+function nBuild(types,gk,target,rot){
+  const legs=[],used=new Set(),ml=new Set(),perTeam={};let cut=0,cutEx="",pay=1;
+  const Q=types.map(t=>{const all=nQueue(t,gk),ok=all.filter(l=>l.odds>MINODDS);for(const l of all)if(l.odds<=MINODDS){cut++;if(!cutEx)cutEx=`${l.pick} ${sg(l.odds)}`}const k=ok.length>8+rot?rot:0;return ok.slice(k)});
+  const valid=l=>{if(l.ml)return !ml.has(l.game);if(used.has(l.n))return false;return (perTeam[l.team]||0)<2};
+  let moved=true;
+  while((pay<target||legs.length<3)&&legs.length<10&&moved){moved=false;
+    for(const q of Q){if((pay>=target&&legs.length>=3)||legs.length>=10)break;
+      while(q.length){const l=q.shift();if(!valid(l))continue;legs.push(l);pay*=dec(l.odds);moved=true;if(l.ml)ml.add(l.game);else{used.add(l.n);perTeam[l.team]=(perTeam[l.team]||0)+1}break}}}
+  return {types,legs,cut,cutEx,pay,target}}
+function nTk(t){
+  const head=t.types.map(x=>`<span class="tag hot">${esc(NTYN[x])}</span>`).join(" ");
+  const cutNote=t.cut?`<p class="note">${t.cut===1?"Se descartó 1 opción":"Se descartaron "+t.cut+" opciones"} con momio de −400 o más bajo (por ejemplo, ${esc(t.cutEx)}).</p>`:"";
+  if(!t.legs.length)return `<div class="card tk stack"><div>${head}</div><p class="sub">No hay piernas que cumplan con esa selección.</p>${cutNote}</div>`;
+  const joint=t.legs.reduce((a,l)=>a*l.p/100,1)*100,est=t.legs.filter(l=>l.est).length;
+  return `<div class="card tk stack"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><div style="display:flex;gap:4px;flex-wrap:wrap">${head}</div><p class="sub" style="margin-top:4px">${t.legs.length} piernas · todas juntas ${joint<1?"menos de 1":Math.round(joint)}%</p></div><div class="pay num">x${t.pay.toFixed(1)}</div></div>
+   <div>${t.legs.map(l=>`<div class="prow"><div><span>${l.ml?`<strong>${esc(l.pick)}</strong>`:`${npl(l.n)} <strong>${esc(l.pick.slice(l.n.length))}</strong>`}</span><span class="sub">${esc(l.game)} · momio ${sg(l.odds)}${l.est?" (est.)":""}</span><span class="sub">${esc(l.why)}</span><span><span class="tag hot">${esc(NTYN[l.type])}</span> ${l.tags.map(x=>`<span class="tag">${esc((NLRX.find(r=>r[0]===x)||[0,x])[1])}</span>`).join(" ")}</span></div>${ppc(l.p)}</div>`).join("")}</div>
+   ${t.pay<t.target?`<p class="note">No alcanzó la meta de x${t.target}: no hay más piernas que cumplan con lo elegido. Agrega tipos de boleto o elige Todos los juegos.</p>`:""}
+   ${cutNote}
+   ${est?`<p class="note"><strong>${est} de ${t.legs.length} piernas usan línea estimada (mediana del jugador).</strong> El laboratorio NBA solo usa líneas confirmadas en internet o que tú le des: confírmalas antes de usar el boleto.</p>`:""}</div>`}
+function drawNBABuilder(){
+  chips($("nb-games"),[["ALL","Todos los juegos"]].concat(nbaGames()),k=>k===NBG,k=>{NBG=k;NROT=0;drawNBABuilder()});
+  chips($("nb-types"),NTYPES,k=>NBT.has(k),k=>{NBT.has(k)?NBT.delete(k):NBT.add(k);NROT=0;drawNBABuilder()});
+  chips($("nb-lens"),NLRX.map(l=>[l[0],l[1]]),k=>NBL.has(k),k=>{NBL.has(k)?NBL.delete(k):NBL.add(k);drawNBABuilder()});
+  chips($("nb-pay"),NPAY,k=>+k===NBP,k=>{NBP=+k;drawNBABuilder()});
+}
+function runNBA(){
+  if(!NBG||!NBT.size){$("nb-out").innerHTML=`<div class="card"><p class="sub">${!NBG?"Falta elegir el juego.":"Falta elegir al menos un tipo de boleto."}</p></div>`;return}
+  $("nb-out").innerHTML=nTk(nBuild(NTYPES.map(t=>t[0]).filter(t=>NBT.has(t)),NBG,NBP,NROT))+`<p class="note">El pago es la multiplicación de los momios${NBG!=="ALL"?"; en un mismo juego la casa paga menos que eso":""}. Son lecturas del modelo, no una recomendación de apostar. Solo para mayores de 18.</p>`;
+  $("nb-alt").hidden=false}
+$("nb-go").onclick=()=>{NROT=0;runNBA()};
+$("nb-alt").onclick=()=>{NROT++;runNBA()};
+function seg(id,cb){$(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b.dataset.k)}}
+seg("pk-lg",k=>{$("pk-nfl").hidden=k!=="nfl";$("pk-nba").hidden=k!=="nba"});
+seg("lb-lg",k=>{$("lb-nfl").hidden=k!=="nfl";$("lb-nba").hidden=k!=="nba"});
+function drawNBAParlays(){
+  $("par-nba-h").textContent=`Boletos del laboratorio NBA · ${NBA.dateLabel}`;
+  $("par-nba").innerHTML=NBA.parlays.map(p=>`<div class="card stack"><div><h3>${esc(p.t)}</h3><p class="sub">${esc(p.lens)} · ${esc(p.x)}</p></div><p class="sub">${esc(p.i)}</p><table>${p.L.map(l=>`<tr><td>${esc(l.pick)}<div class="sub">${esc(l.why)}</div></td><td class="r">${esc(l.dec)}</td></tr>`).join("")}</table></div>`).join("")}
+fetch("nba.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{NBA=d;
+  NLRX=d.lens.map(l=>[l[0],l[1],new RegExp(l[2],l[3])]);
+  NBL=new Set(NLRX.map(l=>l[0]).filter(k=>!["mistico","global","liga"].includes(k)));
+  const today=new Date().toISOString().slice(0,10),old=d.date<today;
+  const msg=`Datos del laboratorio NBA del ${d.dateLabel}${old?": esos juegos ya se jugaron. Los nuevos llegan cuando el laboratorio corra el siguiente día.":"."}`;
+  $("nba-date").textContent=msg;$("nba-date2").textContent=msg;$("nba-go-sub").textContent=`Puntos, rebotes, asistencias, combinadas y moneyline del ${d.dateLabel}. En Picks, elige NBA.`;
+  drawNBAPicks();drawNBABuilder();drawNBAParlays();drawAlerts()}).catch(()=>{$("nk-out").innerHTML=`<div class="card"><p class="sub">No se pudieron cargar los datos NBA (falta nba.json).</p></div>`});
+
+// ---------- Alertas de Hoy ----------
+function drawAlerts(){
+  if(!LAB)return;
+  const today=new Date(),iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),T0=iso(today);
+  const fmt=s=>new Date(s+"T12:00:00").toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"");
+  const W=LAB.wk.games,gameOf={};for(const g of W){gameOf[g.a]=g;gameOf[g.h]=g}
+  const out=[];
+  // Cumpleaños NFL: los que cumplen en los próximos 7 días y su juego de la semana
+  const teamOf={};const addT=x=>{teamOf[x[0]]=x[1]};
+  for(const c of Object.values(LAB.picks))c.forEach(addT);for(const g of Object.values(LAB.prime))for(const c of Object.values(g.picks))c.forEach(addT);
+  for(const n in LAB.pstats){const b=(LAB.pstats[n].info||{}).birth,t=teamOf[n];if(!b||!t||!gameOf[t])continue;
+    const g=gameOf[t];if(g.day<T0)continue;
+    for(let i=0;i<8;i++){const d=new Date(today.getTime()+i*864e5),s=iso(d);if(s.slice(5)===b.slice(5)){const age=+s.slice(0,4)-+b.slice(0,4),onDay=g.day===s;
+      out.push([onDay?0:3,"bday","Cumpleaños",`${pl(n)} (${t}) cumple ${age} el ${fmt(s)}${onDay?" y <b>juega ese día</b>":`; juega el ${fmt(g.day)} (${g.a} @ ${g.h})`}.`]);break}}}
+  // Cumpleaños NBA en la jornada del laboratorio NBA (si no ha pasado)
+  if(NBA&&NBA.date>=T0)for(const n in NBA.players){const b=NBA.players[n].bday;if(b&&b.slice(5)===NBA.date.slice(5))out.push([0,"bday","Cumpleaños",`${npl(n)} juega en su cumpleaños (${fmt(NBA.date)}).`])}
+  // Bonos de contrato a un juego
+  const seenB=new Set();
+  for(const r of LAB.incent.rows){const g=gameOf[r.team];if(g&&g.day<T0)continue;if(r.status!=="Este juego"||seenB.has(r.p))continue;seenB.add(r.p);
+    out.push([1,"bono","Bono",`${pl(r.p)} (${esc(r.team)}) necesita ${r.togo} ${esc(r.togo===1?r.k.replace("TDs","TD"):r.k)} para ${/^\$/.test(r.pays)?"cobrar "+esc(r.pays):esc(r.pays.replace(/^sube/,"subir"))}. Juega ${esc(r.game)}; promedia ${r.avg}.`])}
+  // Lesiones de los próximos juegos (de los reportes)
+  const rx=/fuera|questionable|duda|doubtful|sin practicar|perdió a|out\b/i;
+  for(const r of LAB.reports){const m=r.title.match(/([A-Z]{2,3}) @ ([A-Z]{2,3})/);if(!m)continue;const g=W.find(x=>x.a===m[1]&&x.h===m[2]);if(!g||g.day<T0)continue;
+    for(const c of r.changed||[])for(const sent of c.split(/(?<=\.)\s+/))if(rx.test(sent))out.push([2,"les","Lesión",`<b>${m[1]} @ ${m[2]}</b> (${fmt(g.day)}): ${esc(sent)}`])}
+  // Clima (cuando el laboratorio trae pronóstico)
+  const cl=W.filter(g=>g.day>=T0&&((g.wind!=null&&g.wind>=15)||(g.temp!=null&&g.temp<=25)));
+  for(const g of cl)out.push([2,"clima","Clima",`<b>${g.a} @ ${g.h}</b> (${fmt(g.day)}): ${g.temp!=null?g.temp+" °F":""}${g.wind!=null?" · viento "+g.wind+" mph":""}. Tu regla: con viento de 15+ se pasa menos y corre más el favorito.`]);
+  if(!W.some(g=>g.day>=T0&&g.roof==="outdoors"&&(g.temp!=null||g.wind!=null)))out.push([4,"clima","Clima","Todavía no hay pronóstico cargado para los juegos al aire libre de la semana; se agrega con la siguiente actualización del laboratorio."]);
+  if(NBA&&NBA.date<T0)out.push([5,"dato","Datos",`Los picks NBA son del ${esc(NBA.dateLabel)} y esos juegos ya se jugaron.`]);
+  out.sort((a,b)=>a[0]-b[0]);
+  const les=out.filter(x=>x[1]==="les"),rest=out.filter(x=>x[1]!=="les");
+  const show=rest.filter(x=>x[0]<4).concat(les.slice(0,8),rest.filter(x=>x[0]>=4));
+  $("alerts").innerHTML=show.length?show.map(x=>`<div class="alert"><span class="k ${x[1]}">${x[2]}</span><div class="sub" style="color:var(--ink)">${x[3]}</div></div>`).join("")+(les.length>8?`<p class="note" style="margin-top:8px">${les.length-8} lesiones más en Reportes.</p>`:""):`<p class="sub">Sin alertas por ahora.</p>`;
+}
 
 // ---------- Pestañas ----------
 const VIEWS=["hoy","picks","reportes","lab","labfull","mas","momios","gallos","incentivos","parlays","nfl","nba","ligamx","metodo"];
