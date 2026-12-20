@@ -33,9 +33,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16p
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
 header{padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:var(--surface)}
-.brand{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.brand{white-space:nowrap;flex:none;font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
 .brand b{color:var(--accent)}
-.stamp{font-size:12px;color:var(--muted);text-align:right}
+.stamp{font-size:12px;color:var(--muted);text-align:right;line-height:1.3}
 main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 24px}
 nav{display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav a{flex:1;text-align:center;padding:11px 2px 10px;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;color:var(--muted);text-decoration:none;border-top:3px solid transparent;margin-top:-1px}
@@ -158,7 +158,7 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
 <div class="app">
   <header>
     <div class="brand">Top <b>Picks</b></div>
-    <div class="stamp" id="stamp">Datos: dom 20 dic 2026, 5:10 PM (Monterrey)</div>
+    <div class="stamp"><button id="reload" class="pl" style="font-size:13px;font-weight:600;color:var(--accent);text-decoration:none">Actualizar ↻</button><div id="stamp">Datos: dom 20 dic 2026, 5:20 PM (Monterrey)</div></div>
   </header>
 
   <main id="main">
@@ -921,7 +921,7 @@ function runBuilder(){
 $("lb-go").onclick=()=>{ROT=0;runBuilder()};
 $("lb-alt").onclick=()=>{ROT++;runBuilder()};
 
-fetch("lab.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{LAB=d;
+fetch("lab.json?v=2026-12-20-1720",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{LAB=d;
   for(const k in d.prime)for(const x of(d.prime[k].all||[]))if(!GAL[x[0]]||x[9]>GAL[x[0]][9])GAL[x[0]]=x;
   for(const x of(d.jtop25.all||[]))if(!GAL[x[0]]||x[9]>GAL[x[0]][9])GAL[x[0]]=x;
   drawPicks();drawGallos();drawReports();drawIncent();drawPending();drawBuilder();drawAlerts()})
@@ -1030,7 +1030,7 @@ seg("lb-lg",k=>{$("lb-nfl").hidden=k!=="nfl";$("lb-nba").hidden=k!=="nba"});
 function drawNBAParlays(){
   $("par-nba-h").textContent=`Boletos del laboratorio NBA · ${NBA.dateLabel}`;
   $("par-nba").innerHTML=NBA.parlays.map(p=>`<div class="card stack"><div><h3>${esc(p.t)}</h3><p class="sub">${esc(p.lens)} · ${esc(p.x)}</p></div><p class="sub">${esc(p.i)}</p><table>${p.L.map(l=>`<tr><td>${esc(l.pick)}<div class="sub">${esc(l.why)}</div></td><td class="r">${esc(l.dec)}</td></tr>`).join("")}</table></div>`).join("")}
-fetch("nba.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{NBA=d;
+fetch("nba.json?v=2026-12-20-1720",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{NBA=d;
   NLRX=d.lens.map(l=>[l[0],l[1],new RegExp(l[2],l[3])]);
   NBL=new Set(NLRX.map(l=>l[0]).filter(k=>!["mistico","global","liga"].includes(k)));
   const today=new Date().toISOString().slice(0,10),old=d.date<today;
@@ -1074,6 +1074,18 @@ function drawAlerts(){
   $("alerts").innerHTML=show.length?show.map(x=>`<div class="alert"><span class="k ${x[1]}">${x[2]}</span><div class="sub" style="color:var(--ink)">${x[3]}</div></div>`).join("")+(les.length>8?`<p class="note" style="margin-top:8px">${les.length-8} lesiones más en Reportes.</p>`:""):`<p class="sub">Sin alertas por ahora.</p>`;
 }
 
+
+// ---------- Versión: si el servidor tiene una más nueva, recarga sin caché ----------
+const APP_VERSION="2026-12-20-1720";
+function goFresh(v){location.replace(location.pathname+"?v="+encodeURIComponent(v||Date.now())+location.hash)}
+function checkVersion(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.v||d.v===APP_VERSION)return;
+  if(new URLSearchParams(location.search).get("v")===d.v)return; // ya se intentó con esa versión
+  goFresh(d.v)}).catch(()=>{})}
+checkVersion();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkVersion()});
+$("reload").onclick=()=>goFresh();
+
 // ---------- Pestañas ----------
 const VIEWS=["hoy","picks","reportes","lab","labfull","mas","momios","gallos","incentivos","parlays","nfl","nba","ligamx","metodo"];
 const NAVOF={hoy:"hoy",picks:"picks",momios:"picks",gallos:"picks",reportes:"reportes",lab:"lab",labfull:"lab"};
@@ -1083,7 +1095,7 @@ function show(){
   const cur=NAVOF[v]||"mas";
   document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   $("main").classList.toggle("full",v==="labfull");
-  if(v==="labfull"&&!$("lab-frame").getAttribute("src"))$("lab-frame").setAttribute("src","lab.html");
+  if(v==="labfull"&&!$("lab-frame").getAttribute("src"))$("lab-frame").setAttribute("src","lab.html?v=2026-12-20-1720");
   closePlayer();$("main").scrollTop=0;
 }
 addEventListener("hashchange",show);show();
