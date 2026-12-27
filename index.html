@@ -30,6 +30,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
 header{padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:var(--surface)}
@@ -920,7 +921,7 @@ function runBuilder(){
 $("lb-go").onclick=()=>{ROT=0;runBuilder()};
 $("lb-alt").onclick=()=>{ROT++;runBuilder()};
 
-fetch("lab.json?v=2026-12-26-1830",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{LAB=d;
+fetch("lab.json?v=2026-12-26-1840",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{LAB=d;
   for(const k in d.prime)for(const x of(d.prime[k].all||[]))if(!GAL[x[0]]||x[9]>GAL[x[0]][9])GAL[x[0]]=x;
   for(const x of(d.jtop25.all||[]))if(!GAL[x[0]]||x[9]>GAL[x[0]][9])GAL[x[0]]=x;
   drawPicks();drawGallos();drawReports();drawIncent();drawPending();drawBuilder();drawAlerts()})
@@ -1029,7 +1030,7 @@ seg("lb-lg",k=>{$("lb-nfl").hidden=k!=="nfl";$("lb-nba").hidden=k!=="nba"});
 function drawNBAParlays(){
   $("par-nba-h").textContent=`Boletos del laboratorio NBA · ${NBA.dateLabel}`;
   $("par-nba").innerHTML=NBA.parlays.map(p=>`<div class="card stack"><div><h3>${esc(p.t)}</h3><p class="sub">${esc(p.lens)} · ${esc(p.x)}</p></div><p class="sub">${esc(p.i)}</p><table>${p.L.map(l=>`<tr><td>${esc(l.pick)}<div class="sub">${esc(l.why)}</div></td><td class="r">${esc(l.dec)}</td></tr>`).join("")}</table></div>`).join("")}
-fetch("nba.json?v=2026-12-26-1830",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{NBA=d;
+fetch("nba.json?v=2026-12-26-1840",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{NBA=d;
   NLRX=d.lens.map(l=>[l[0],l[1],new RegExp(l[2],l[3])]);
   NBL=new Set(NLRX.map(l=>l[0]).filter(k=>!["mistico","global","liga"].includes(k)));
   const today=new Date().toISOString().slice(0,10),old=d.date<today;
@@ -1075,7 +1076,7 @@ function drawAlerts(){
 
 
 // ---------- Versión: si el servidor tiene una más nueva, recarga sin caché ----------
-const APP_VERSION="2026-12-26-1830";
+const APP_VERSION="2026-12-26-1840";
 function goFresh(v){location.replace(location.pathname+"?v="+encodeURIComponent(v||Date.now())+location.hash)}
 function checkVersion(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!d.v||d.v===APP_VERSION)return;
@@ -1094,7 +1095,7 @@ function show(){
   const cur=NAVOF[v]||"mas";
   document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   $("main").classList.toggle("full",v==="labfull");
-  if(v==="labfull"&&!$("lab-frame").getAttribute("src"))$("lab-frame").setAttribute("src","lab.html?v=2026-12-26-1830");
+  if(v==="labfull"&&!$("lab-frame").getAttribute("src"))$("lab-frame").setAttribute("src","lab.html?v=2026-12-26-1840");
   closePlayer();$("main").scrollTop=0;
 }
 addEventListener("hashchange",show);show();
