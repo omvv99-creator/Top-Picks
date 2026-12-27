@@ -158,7 +158,7 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
 <div class="app">
   <header>
     <div class="brand">Top <b>Picks</b></div>
-    <div class="stamp"><button id="reload" class="pl" style="font-size:13px;font-weight:600;color:var(--accent);text-decoration:none">Actualizar ↻</button><div id="stamp">Datos: dom 20 dic 2026, 5:20 PM (Monterrey)</div></div>
+    <div class="stamp"><button id="reload" class="pl" style="font-size:13px;font-weight:600;color:var(--accent);text-decoration:none">Actualizar ↻</button><div id="stamp">Datos: sáb 26 dic 2026, 6:30 PM (Monterrey)</div></div>
   </header>
 
   <main id="main">
@@ -181,7 +181,7 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
         <h2>NFL: últimos resultados</h2>
         <div class="card" id="hoy-nflres"></div>
       </div>
-      <a class="card go" href="#picks"><span class="tag hot">Picks de la semana</span><h3 style="margin-top:8px">Sábado, domingo y lunes de la semana 15</h3><p class="sub">Probabilidad del modelo del laboratorio por jugador; toca un juego y un tipo de pick.</p></a>
+      <a class="card go" href="#picks"><span class="tag hot">Picks de la semana</span><h3 style="margin-top:8px">Sábado, domingo y lunes de la semana 16</h3><p class="sub">Probabilidad del modelo del laboratorio por jugador; toca un juego y un tipo de pick.</p></a>
       <div>
         <h2 id="nba-hoy-h">NBA</h2>
         <div class="card" id="nba-hoy"></div>
@@ -420,15 +420,15 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
     <!-- NFL -->
     <section class="view" id="v-nfl">
       <div>
-        <h1>NFL · Semana 15</h1>
+        <h1>NFL · Semana 16</h1>
         <p class="sub">Calendario, posiciones y resultados. Los reportes por juego están en <a href="#reportes" style="color:var(--accent)">Reportes</a>.</p>
       </div>
       <div>
-        <h2>Semana 15</h2>
+        <h2>Semana 16</h2>
         <div class="card" id="nfl-games"></div>
       </div>
       <div>
-        <h2>Semana 16</h2>
+        <h2>Semana 17</h2>
         <div class="card" id="nfl-games16"></div>
         <p class="note" style="margin-top:6px">La barra muestra la probabilidad de ganar de cada equipo según el proveedor de datos. Los juegos sin barra todavía no la tienen.</p>
       </div>
@@ -442,7 +442,7 @@ button.pl{font:inherit;font-weight:600;font-size:16px;color:var(--ink);backgroun
         <p class="note" style="margin-top:6px">La línea naranja separa a los siete que hoy entrarían a playoffs.</p>
       </div>
       <div>
-        <h2>Semana 14</h2>
+        <h2>Semana 15</h2>
         <div class="card" id="nfl-res"></div>
       </div>
       <div>
@@ -615,55 +615,54 @@ const NBAN={ATL:"Hawks",BOS:"Celtics",BKN:"Nets",CHA:"Hornets",CHI:"Bulls",CLE:"
 
 // [visitante, local, inicio UTC, prob visitante, prob local, etiqueta, pts visitante, pts local]
 const NFL_GAMES=[
-["SF","LAC","2026-12-18T01:15Z",null,null,"Jueves",31,21],
-["SEA","PHI","2026-12-19T22:00Z",null,null,"Sábado",25,17],
-["CHI","BUF","2026-12-20T01:20Z",null,null,"Sábado noche",28,34],
-["MIA","GB","2026-12-20T18:00Z",null,null,"",7,28],
-["NO","TB","2026-12-20T18:00Z",null,null,"",32,20],
-["IND","TEN","2026-12-20T18:00Z",null,null,"",14,20],
-["ATL","WAS","2026-12-20T18:00Z",null,null,"",22,21],
-["CIN","CAR","2026-12-20T18:00Z",null,null,"",20,45],
-["CLE","NYG","2026-12-20T18:00Z",null,null,"",13,21],
-["BAL","PIT","2026-12-20T18:00Z",null,null,"Empate",13,13],
-["JAC","HOU","2026-12-20T18:00Z",null,null,"",16,10],
-["NYJ","ARI","2026-12-20T21:05Z",null,null,"En juego"],
-["DEN","LV","2026-12-20T21:25Z",null,null,"En juego"],
-["DAL","LA","2026-12-20T21:25Z",null,null,"En juego"],
-["DET","MIN","2026-12-21T01:20Z",36.1,63.9,"Domingo noche"],
-["NE","KC","2026-12-22T01:15Z",16.3,83.7,"Lunes noche"]];
+["HOU","PHI","2026-12-25T01:15Z",null,null,"Jueves",17,13],
+["GB","CHI","2026-12-25T18:00Z",null,null,"Navidad",19,21],
+["BUF","DEN","2026-12-25T21:30Z",null,null,"Navidad",24,20],
+["LA","SEA","2026-12-26T01:15Z",null,null,"Navidad",13,20],
+["CIN","IND","2026-12-26T21:30Z",null,null,"En juego"],
+["WAS","MIN","2026-12-27T01:00Z",25.3,74.7,"Sábado noche"],
+["CAR","PIT","2026-12-27T18:00Z",58.5,41.5,""],
+["LAC","MIA","2026-12-27T18:00Z",66.7,33.3,""],
+["CLE","BAL","2026-12-27T18:00Z",40.1,59.9,""],
+["TB","ATL","2026-12-27T18:00Z",61.2,38.8,""],
+["NE","NYJ","2026-12-27T18:00Z",43.6,56.4,""],
+["ARI","NO","2026-12-27T18:00Z",28.2,71.8,""],
+["TEN","LV","2026-12-27T21:05Z",41,59,""],
+["SF","KC","2026-12-27T21:25Z",59.1,40.9,""],
+["JAC","DAL","2026-12-28T01:20Z",65.2,34.8,"Domingo noche"],
+["NYG","DET","2026-12-29T01:15Z",null,null,"Lunes noche"]];
 const NFL_GAMES16=[
-["HOU","PHI","2026-12-25T01:15Z",79.5,20.5,"Jueves"],
-["GB","CHI","2026-12-25T18:00Z",32.5,67.5,"Navidad"],
-["BUF","DEN","2026-12-25T21:30Z",58.2,41.8,"Navidad"],
-["LA","SEA","2026-12-26T01:15Z",32.3,67.7,"Navidad"],
-["CIN","IND","2026-12-26T21:30Z",78.2,21.8,"Sábado"],
-["WAS","MIN","2026-12-27T01:00Z",27.6,72.4,"Sábado"],
-["CAR","PIT","2026-12-27T18:00Z",45.2,54.8,""],
-["LAC","MIA","2026-12-27T18:00Z",64.5,35.5,""],
-["CLE","BAL","2026-12-27T18:00Z",null,null,""],
-["TB","ATL","2026-12-27T18:00Z",null,null,""],
-["NE","NYJ","2026-12-27T18:00Z",null,null,""],
-["ARI","NO","2026-12-27T18:00Z",null,null,""],
-["TEN","LV","2026-12-27T21:05Z",null,null,""],
-["SF","KC","2026-12-27T21:25Z",null,null,""],
-["JAC","DAL","2026-12-28T01:20Z",null,null,"Domingo noche"]];
+["BAL","CIN","2027-01-01T01:15Z",null,null,"Jueves"],
+["WAS","JAC","2027-01-02T21:30Z",null,null,"Sábado"],
+["KC","LAC","2027-01-03T01:00Z",null,null,"Sábado"],
+["NYG","DAL","2027-01-03T18:00Z",null,null,""],
+["SEA","CAR","2027-01-03T18:00Z",null,null,""],
+["LA","TB","2027-01-03T18:00Z",null,null,""],
+["PIT","TEN","2027-01-03T18:00Z",null,null,""],
+["MIN","NYJ","2027-01-03T18:00Z",null,null,""],
+["BUF","MIA","2027-01-03T18:00Z",null,null,""],
+["NO","ATL","2027-01-03T18:00Z",null,null,""],
+["IND","CLE","2027-01-03T18:00Z",null,null,""],
+["LV","ARI","2027-01-03T21:05Z",null,null,""],
+["DET","CHI","2027-01-03T21:25Z",null,null,""],
+["PHI","SF","2027-01-03T21:25Z",null,null,""],
+["DEN","NE","2027-01-04T01:20Z",null,null,"Domingo noche"]];
 // [visitante, puntos, local, puntos, etiqueta]
-const NFL_RES=[["MIN",10,"NE",9,"Jueves"],["TB",33,"BAL",32,""],["KC",20,"CIN",30,""],["HOU",19,"WAS",22,""],["ATL",13,"CLE",27,""],["DEN",24,"NYJ",22,""],["CHI",29,"MIA",23,""],["IND",27,"PHI",0,""],["NO",35,"CAR",52,""],["TEN",24,"DET",31,""],["LAC",41,"LV",18,""],["NYG",10,"SEA",38,""],["LA",12,"SF",27,""],["BUF",40,"GB",37,"Domingo noche"],["PIT",9,"JAC",27,"Lunes noche"]];
+const NFL_RES=[["SF",31,"LAC",21,"Jueves"],["SEA",25,"PHI",17,"Sábado"],["CHI",28,"BUF",34,"Sábado"],["MIA",7,"GB",28,""],["NO",32,"TB",20,""],["IND",14,"TEN",20,""],["ATL",22,"WAS",21,""],["CIN",20,"CAR",45,""],["CLE",13,"NYG",21,""],["BAL",13,"PIT",13,"Empate"],["JAC",16,"HOU",10,""],["NYJ",35,"ARI",14,""],["DEN",31,"LV",30,""],["DAL",23,"LA",30,""],["DET",27,"MIN",24,"Domingo noche"],["NE",23,"KC",20,"Lunes noche"]];
 // [equipo, récord, nota]
-const AFC=[["BUF","12-2","Ganó su división"],["DEN","10-3",""],["JAC","10-4","Ganó su división"],["CIN","9-5",""],["KC","9-4",""],["PIT","8-5-1",""],["CLE","8-6",""],["NE","7-6",""],["LV","5-8",""],["HOU","5-9",""],["BAL","4-9-1","Eliminado"],["NYJ","4-9",""],["IND","4-10","Eliminado"],["TEN","3-11","Eliminado"],["LAC","2-12","Eliminado"],["MIA","1-13","Eliminado"]];
-const NFC=[["SF","13-1","Ganó su división"],["CHI","11-3",""],["NYG","8-5-1",""],["CAR","8-6","Ganó su división"],["DET","10-3",""],["MIN","10-3",""],["SEA","9-5",""],["GB","8-6",""],["LA","7-6",""],["WAS","6-7-1",""],["DAL","5-8",""],["TB","5-9","Eliminado"],["ARI","4-9","Eliminado"],["ATL","4-10","Eliminado"],["NO","4-10","Eliminado"],["PHI","4-10","Eliminado"]];
+const AFC=[["BUF","13-2","Ganó su división"],["DEN","11-4",""],["JAC","10-4","Ganó su división"],["CIN","9-5","Juega hoy"],["KC","9-5",""],["PIT","8-5-1",""],["NE","8-6",""],["CLE","8-6",""],["HOU","6-9","Eliminado"],["LV","5-9","Eliminado"],["NYJ","5-9","Eliminado"],["BAL","4-9-1","Eliminado"],["IND","4-10","Eliminado"],["TEN","3-11","Eliminado"],["LAC","2-12","Eliminado"],["MIA","1-13","Eliminado"]];
+const NFC=[["SF","13-1","Ganó su división"],["CHI","12-3","Clasificado"],["NYG","8-5-1",""],["CAR","8-6","Ganó su división"],["DET","11-3","Clasificado"],["MIN","10-4",""],["SEA","10-5",""],["LA","8-7",""],["GB","8-7",""],["WAS","6-7-1",""],["TB","5-9","Eliminado"],["DAL","5-9","Eliminado"],["ATL","4-10","Eliminado"],["ARI","4-10","Eliminado"],["NO","4-10","Eliminado"],["PHI","4-11","Eliminado"]];
 const INC=[["Ty Johnson","8 yardas por recepción","$125 mil","sábado"],["Emanuel Wilson","38 yardas por tierra","$250 mil","sábado"],["Tyler Allgeier","20 yardas por tierra","$1 millón","domingo"],["Hunter Henry","6 recepciones","$400 mil","lunes"],["Kenneth Walker","131 yardas totales","$200 mil","sábado"]];
 
 // [visitante, local, inicio UTC, prob visitante, prob local, etiqueta, pts visitante, pts local]
 const NBA_G=[
-["GSW","TOR","2026-12-19T00:00Z",null,null,"",112,115],["NYK","WAS","2026-12-19T00:00Z",null,null,"",105,108],["OKC","CHA","2026-12-19T00:00Z",null,null,"",109,121],["ORL","BKN","2026-12-19T00:30Z",null,null,"",101,97],["UTA","BOS","2026-12-19T00:30Z",null,null,"",129,144],["CLE","DET","2026-12-19T00:30Z",null,null,"",109,118],["SAC","NOP","2026-12-19T01:00Z",null,null,"",123,112],["LAL","MIN","2026-12-19T01:00Z",null,null,"",131,116],["HOU","MEM","2026-12-19T01:00Z",null,null,"",131,104],["LAC","MIA","2026-12-19T01:00Z",null,null,"",106,117],["PHX","MIL","2026-12-19T01:00Z",null,null,"",119,113],["CHI","SAS","2026-12-19T01:00Z",null,null,"",111,107],
-["POR","CHA","2026-12-19T23:00Z",null,null,"",119,108],["ORL","ATL","2026-12-20T00:00Z",null,null,"",91,99],["CHI","DAL","2026-12-20T01:00Z",null,null,"",107,128],["LAL","DEN","2026-12-20T02:00Z",null,null,"",114,106],
-["WAS","BKN","2026-12-20T20:00Z",null,null,"",102,105],["HOU","TOR","2026-12-20T20:30Z",null,null,"En juego"],["PHX","MEM","2026-12-20T21:00Z",null,null,"En juego"],
-["UTA","CLE","2026-12-20T23:00Z",26.3,73.7,""],["SAC","MIA","2026-12-20T23:00Z",12,88,""],["OKC","ATL","2026-12-21T00:00Z",52.5,47.5,""],["SAS","NOP","2026-12-21T00:00Z",78.6,21.4,""],["GSW","MIL","2026-12-21T01:00Z",59.1,40.9,""],["DET","BOS","2026-12-21T01:00Z",25,75,""],["IND","LAC","2026-12-21T03:00Z",61.4,38.6,""],
-["PHI","CHA","2026-12-22T00:00Z",null,null,""],["SAC","ORL","2026-12-22T00:00Z",null,null,""],["NYK","CLE","2026-12-22T00:00Z",null,null,""],["CHI","MIA","2026-12-22T00:30Z",null,null,""],["POR","BKN","2026-12-22T00:30Z",null,null,""],["PHX","MIN","2026-12-22T01:00Z",null,null,""],["MEM","NOP","2026-12-22T01:00Z",null,null,""],["MIL","SAS","2026-12-22T01:00Z",null,null,""],["IND","LAL","2026-12-22T03:00Z",null,null,""],["DEN","LAC","2026-12-22T03:30Z",null,null,""]];
+["SAS","NYK","2026-12-25T17:00Z",null,null,"Navidad",93,91],["MIA","BOS","2026-12-25T19:30Z",null,null,"Navidad",85,131],["PHI","LAL","2026-12-25T22:00Z",null,null,"Navidad",126,104],["OKC","MIN","2026-12-26T01:00Z",null,null,"Navidad",114,107],["DEN","GSW","2026-12-26T03:30Z",null,null,"Navidad",116,108],
+["POR","WAS","2026-12-26T18:00Z",null,null,"",113,123],["CHA","ATL","2026-12-26T20:30Z",null,null,"",111,107],["IND","UTA","2026-12-26T22:00Z",null,null,"En juego"],["NOP","BKN","2026-12-26T23:00Z",null,null,"En juego"],["TOR","ORL","2026-12-27T00:00Z",null,null,"En juego"],
+["PHX","DAL","2026-12-27T01:00Z",43.8,56.2,""],["DET","CHI","2026-12-27T01:00Z",62.3,37.7,""],["MEM","LAC","2026-12-27T03:30Z",76.2,23.8,""],
+["OKC","HOU","2026-12-27T20:30Z",12.1,87.9,""],["UTA","SAC","2026-12-27T23:00Z",null,null,""],["WAS","CLE","2026-12-27T23:00Z",null,null,""],["MIL","ORL","2026-12-27T23:00Z",null,null,""],["BKN","NYK","2026-12-27T23:00Z",null,null,""],["CHA","MIA","2026-12-27T23:00Z",null,null,""],["ATL","SAS","2026-12-28T00:00Z",null,null,""],["POR","DET","2026-12-28T00:00Z",null,null,""],["IND","DEN","2026-12-28T01:00Z",null,null,""],["MIN","GSW","2026-12-28T01:30Z",null,null,""],["MEM","LAL","2026-12-28T02:00Z",null,null,""],["PHI","LAC","2026-12-28T02:00Z",null,null,""]];
 const NBA_RES=[["LAL",121,"MIN",118],["NYK",114,"NOP",113],["WAS",114,"BOS",119],["DAL",124,"BKN",118],["MIA",106,"MEM",113],["SAC",102,"OKC",113],["MIL",111,"HOU",122],["SAS",106,"TOR",93],["PHX",120,"DET",108],["CLE",130,"ORL",112],["GSW",106,"IND",129],["LAC",86,"CHA",109],["UTA",96,"CHI",131]];
-const WEST=[["SAS","23-6"],["LAL","22-6"],["HOU","21-7"],["MIN","20-9"],["MEM","19-10"],["POR","17-11"],["DAL","16-11"],["DEN","14-12"],["OKC","14-13"],["GSW","14-13"],["PHX","13-14"],["NOP","8-21"],["UTA","7-22"],["LAC","5-21"],["SAC","4-22"]];
-const EAST=[["BOS","20-8"],["PHI","19-9"],["MIA","18-9"],["ATL","17-10"],["DET","16-11"],["NYK","15-13"],["ORL","14-13"],["CHI","12-16"],["TOR","11-16"],["IND","11-16"],["CLE","11-17"],["BKN","10-18"],["WAS","10-19"],["CHA","9-18"],["MIL","5-24"]];
+const WEST=[["SAS","27-6"],["LAL","23-8"],["HOU","22-8"],["MIN","21-11"],["MEM","21-11"],["DAL","18-11"],["DEN","17-12"],["POR","17-14"],["OKC","17-14"],["PHX","15-15"],["GSW","15-16"],["UTA","8-23"],["NOP","8-24"],["LAC","6-23"],["SAC","4-25"]];
+const EAST=[["BOS","23-8"],["PHI","20-11"],["MIA","20-11"],["ATL","18-12"],["DET","17-13"],["ORL","15-14"],["NYK","15-16"],["CLE","14-17"],["CHI","13-17"],["IND","13-17"],["TOR","12-18"],["CHA","12-18"],["WAS","12-20"],["BKN","11-19"],["MIL","5-27"]];
 
 // [liga, titular, fuente, url]
 const NEWS=[
@@ -754,7 +753,7 @@ let LAB=null,GAL={};
 function chips(el,items,isOn,fn){el.innerHTML=items.map(i=>`<button data-k="${esc(i[0])}" aria-pressed="${!!isOn(i[0])}">${esc(i[1])}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b)fn(b.dataset.k)}}
 const pl=n=>`<button class="pl" data-p="${esc(n)}">${esc(n)}</button>`;
 // juegos disponibles: estelares + domingo
-function scopes(){const T0=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);const o=Object.keys(LAB.prime).filter(k=>!LAB.prime[k].date||LAB.prime[k].date>=T0).map(k=>[k,(k==="TNF"?"Jueves · ":k==="SNF"?"Dom. noche · ":k==="MNF"?"Lunes · ":"Sáb · ")+LAB.prime[k].game]);{const i=o.findIndex(x=>x[0]==="SNF"||x[0]==="MNF");o.splice(i<0?o.length:i,0,["DOM","Domingo · todos"])}return o}
+function scopes(){const T0=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);const o=Object.keys(LAB.prime).filter(k=>!LAB.prime[k].date||LAB.prime[k].date>=T0).map(k=>[k,(k==="TNF"?"Jueves · ":k==="SNF"?"Dom. noche · ":k==="MNF"?"Lunes · ":k.startsWith("Vie")?"Vie · ":"Sáb · ")+LAB.prime[k].game]);{const i=o.findIndex(x=>x[0]==="SNF"||x[0]==="MNF");o.splice(i<0?o.length:i,0,["DOM","Domingo · todos"])}return o}
 const pool=k=>k==="DOM"?LAB.picks:(LAB.prime[k]||{}).picks||{};
 function pickRow(x,cat){
   const td=cat==="td"||cat==="tdh", p=x[5];
@@ -921,7 +920,7 @@ function runBuilder(){
 $("lb-go").onclick=()=>{ROT=0;runBuilder()};
 $("lb-alt").onclick=()=>{ROT++;runBuilder()};
 
-fetch("lab.json?v=2026-12-20-1720",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{LAB=d;
+fetch("lab.json?v=2026-12-26-1830",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{LAB=d;
   for(const k in d.prime)for(const x of(d.prime[k].all||[]))if(!GAL[x[0]]||x[9]>GAL[x[0]][9])GAL[x[0]]=x;
   for(const x of(d.jtop25.all||[]))if(!GAL[x[0]]||x[9]>GAL[x[0]][9])GAL[x[0]]=x;
   drawPicks();drawGallos();drawReports();drawIncent();drawPending();drawBuilder();drawAlerts()})
@@ -1030,7 +1029,7 @@ seg("lb-lg",k=>{$("lb-nfl").hidden=k!=="nfl";$("lb-nba").hidden=k!=="nba"});
 function drawNBAParlays(){
   $("par-nba-h").textContent=`Boletos del laboratorio NBA · ${NBA.dateLabel}`;
   $("par-nba").innerHTML=NBA.parlays.map(p=>`<div class="card stack"><div><h3>${esc(p.t)}</h3><p class="sub">${esc(p.lens)} · ${esc(p.x)}</p></div><p class="sub">${esc(p.i)}</p><table>${p.L.map(l=>`<tr><td>${esc(l.pick)}<div class="sub">${esc(l.why)}</div></td><td class="r">${esc(l.dec)}</td></tr>`).join("")}</table></div>`).join("")}
-fetch("nba.json?v=2026-12-20-1720",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{NBA=d;
+fetch("nba.json?v=2026-12-26-1830",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{NBA=d;
   NLRX=d.lens.map(l=>[l[0],l[1],new RegExp(l[2],l[3])]);
   NBL=new Set(NLRX.map(l=>l[0]).filter(k=>!["mistico","global","liga"].includes(k)));
   const today=new Date().toISOString().slice(0,10),old=d.date<today;
@@ -1058,7 +1057,7 @@ function drawAlerts(){
   // Bonos de contrato a un juego
   const seenB=new Set();
   for(const r of LAB.incent.rows){const g=gameOf[r.team];if((g&&g.day<T0)||gone.has(r.team))continue;if(r.status!=="Este juego"||seenB.has(r.p))continue;seenB.add(r.p);
-    out.push([1,"bono","Bono",`${pl(r.p)} (${esc(r.team)}) necesita ${r.togo} ${esc(r.togo===1?r.k.replace("TDs","TD"):r.k)} para ${/^\$/.test(r.pays)?"cobrar "+esc(r.pays):esc(r.pays.replace(/^sube/,"subir"))}. Juega ${esc(r.game)}; promedia ${r.avg}.`])}
+    out.push([1,"bono","Bono",`${pl(r.p)} (${esc(r.team)}) necesita ${r.togo} ${esc(r.togo===1?r.k.replace("TDs","TD").replace("recepciones","recepción").replace("yardas","yarda"):r.k)} para ${/^\$/.test(r.pays)?"cobrar "+esc(r.pays):esc(r.pays.replace(/^sube/,"subir"))}. Juega ${esc(r.game)}; promedia ${r.avg}.`])}
   // Lesiones de los próximos juegos (de los reportes)
   const rx=/fuera|questionable|duda|doubtful|sin practicar|perdió a|out\b/i;
   for(const r of LAB.reports){const m=r.title.match(/([A-Z]{2,3}) @ ([A-Z]{2,3})/);if(!m)continue;const g=W.find(x=>x.a===m[1]&&x.h===m[2]);if(!g||g.day<T0||gone.has(m[1]))continue;
@@ -1076,7 +1075,7 @@ function drawAlerts(){
 
 
 // ---------- Versión: si el servidor tiene una más nueva, recarga sin caché ----------
-const APP_VERSION="2026-12-20-1720";
+const APP_VERSION="2026-12-26-1830";
 function goFresh(v){location.replace(location.pathname+"?v="+encodeURIComponent(v||Date.now())+location.hash)}
 function checkVersion(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!d.v||d.v===APP_VERSION)return;
@@ -1095,7 +1094,7 @@ function show(){
   const cur=NAVOF[v]||"mas";
   document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   $("main").classList.toggle("full",v==="labfull");
-  if(v==="labfull"&&!$("lab-frame").getAttribute("src"))$("lab-frame").setAttribute("src","lab.html?v=2026-12-20-1720");
+  if(v==="labfull"&&!$("lab-frame").getAttribute("src"))$("lab-frame").setAttribute("src","lab.html?v=2026-12-26-1830");
   closePlayer();$("main").scrollTop=0;
 }
 addEventListener("hashchange",show);show();
